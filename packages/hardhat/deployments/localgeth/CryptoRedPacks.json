@@ -1,0 +1,1207 @@
+{
+  "address": "0xE2F5afAbBF657ED4CC66B0C359d4158E3dC91959",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_platformFee",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_minExpireTime",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "ECDSAInvalidSignature",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "length",
+          "type": "uint256"
+        }
+      ],
+      "name": "ECDSAInvalidSignatureLength",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "s",
+          "type": "bytes32"
+        }
+      ],
+      "name": "ECDSAInvalidSignatureS",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "packId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "recipient",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "RedPackClaimed",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "packId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "creator",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "enum CryptoRedPacks.RedPackType",
+          "name": "packType",
+          "type": "uint8"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "totalAmount",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "totalCount",
+          "type": "uint256"
+        }
+      ],
+      "name": "RedPackCreated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "packId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "refundAmount",
+          "type": "uint256"
+        }
+      ],
+      "name": "RedPackExpired",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "_packId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "_user",
+          "type": "address"
+        }
+      ],
+      "name": "checkTaskCondition",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        },
+        {
+          "internalType": "string",
+          "name": "",
+          "type": "string"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "_packId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "string",
+          "name": "_answer",
+          "type": "string"
+        },
+        {
+          "internalType": "bytes",
+          "name": "_socialProof",
+          "type": "bytes"
+        }
+      ],
+      "name": "claimRedPack",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "enum CryptoRedPacks.RedPackType",
+          "name": "_packType",
+          "type": "uint8"
+        },
+        {
+          "internalType": "address",
+          "name": "_tokenAddress",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_totalAmount",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_totalCount",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_expireTime",
+          "type": "uint256"
+        },
+        {
+          "components": [
+            {
+              "internalType": "enum CryptoRedPacks.TaskType",
+              "name": "taskType",
+              "type": "uint8"
+            },
+            {
+              "internalType": "string",
+              "name": "content",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "answerHash",
+              "type": "string"
+            },
+            {
+              "internalType": "address",
+              "name": "nftAddress",
+              "type": "address"
+            }
+          ],
+          "internalType": "struct CryptoRedPacks.TaskCondition",
+          "name": "_condition",
+          "type": "tuple"
+        }
+      ],
+      "name": "createRedPack",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "payable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_user",
+          "type": "address"
+        }
+      ],
+      "name": "getAvailableRedPacks",
+      "outputs": [
+        {
+          "internalType": "bytes32[]",
+          "name": "",
+          "type": "bytes32[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "_packId",
+          "type": "bytes32"
+        }
+      ],
+      "name": "getLuckiestRecipient",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getPlatformStats",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "totalRedPacks",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "activeRedPacks",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "totalAmountDistributed",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "totalClaims",
+              "type": "uint256"
+            }
+          ],
+          "internalType": "struct CryptoRedPacks.RedPackStats",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "_packId",
+          "type": "bytes32"
+        }
+      ],
+      "name": "getRecipients",
+      "outputs": [
+        {
+          "internalType": "address[]",
+          "name": "",
+          "type": "address[]"
+        },
+        {
+          "internalType": "uint256[]",
+          "name": "",
+          "type": "uint256[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "_packId",
+          "type": "bytes32"
+        }
+      ],
+      "name": "getRedPackBasicInfo",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "bytes32",
+              "name": "packId",
+              "type": "bytes32"
+            },
+            {
+              "internalType": "address",
+              "name": "creator",
+              "type": "address"
+            },
+            {
+              "internalType": "enum CryptoRedPacks.RedPackType",
+              "name": "packType",
+              "type": "uint8"
+            },
+            {
+              "internalType": "address",
+              "name": "tokenAddress",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "totalAmount",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "remainingAmount",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "totalCount",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "remainingCount",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "createTime",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "expireTime",
+              "type": "uint256"
+            },
+            {
+              "components": [
+                {
+                  "internalType": "enum CryptoRedPacks.TaskType",
+                  "name": "taskType",
+                  "type": "uint8"
+                },
+                {
+                  "internalType": "string",
+                  "name": "content",
+                  "type": "string"
+                },
+                {
+                  "internalType": "string",
+                  "name": "answerHash",
+                  "type": "string"
+                },
+                {
+                  "internalType": "address",
+                  "name": "nftAddress",
+                  "type": "address"
+                }
+              ],
+              "internalType": "struct CryptoRedPacks.TaskCondition",
+              "name": "condition",
+              "type": "tuple"
+            },
+            {
+              "internalType": "bool",
+              "name": "isExpired",
+              "type": "bool"
+            },
+            {
+              "internalType": "bool",
+              "name": "isCompleted",
+              "type": "bool"
+            }
+          ],
+          "internalType": "struct CryptoRedPacks.RedPackBasicInfo",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "_packId",
+          "type": "bytes32"
+        }
+      ],
+      "name": "getRedPackClaimDetails",
+      "outputs": [
+        {
+          "internalType": "address[]",
+          "name": "",
+          "type": "address[]"
+        },
+        {
+          "internalType": "uint256[]",
+          "name": "",
+          "type": "uint256[]"
+        },
+        {
+          "internalType": "uint256[]",
+          "name": "",
+          "type": "uint256[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "_packId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "_user",
+          "type": "address"
+        }
+      ],
+      "name": "getUserClaimInfo",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "bool",
+              "name": "hasClaimed",
+              "type": "bool"
+            },
+            {
+              "internalType": "uint256",
+              "name": "claimedAmount",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bool",
+              "name": "canClaim",
+              "type": "bool"
+            },
+            {
+              "internalType": "string",
+              "name": "claimStatus",
+              "type": "string"
+            }
+          ],
+          "internalType": "struct CryptoRedPacks.UserClaimInfo",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_user",
+          "type": "address"
+        }
+      ],
+      "name": "getUserClaimedRedPacks",
+      "outputs": [
+        {
+          "internalType": "bytes32[]",
+          "name": "",
+          "type": "bytes32[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_user",
+          "type": "address"
+        }
+      ],
+      "name": "getUserCreatedRedPacks",
+      "outputs": [
+        {
+          "internalType": "bytes32[]",
+          "name": "",
+          "type": "bytes32[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "minExpireTime",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "platformFee",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "redPackList",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "name": "redPackSeeds",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "name": "redPacks",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "creator",
+          "type": "address"
+        },
+        {
+          "internalType": "enum CryptoRedPacks.RedPackType",
+          "name": "packType",
+          "type": "uint8"
+        },
+        {
+          "internalType": "address",
+          "name": "tokenAddress",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "totalAmount",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "remainingAmount",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "totalCount",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "remainingCount",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "createTime",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "expireTime",
+          "type": "uint256"
+        },
+        {
+          "components": [
+            {
+              "internalType": "enum CryptoRedPacks.TaskType",
+              "name": "taskType",
+              "type": "uint8"
+            },
+            {
+              "internalType": "string",
+              "name": "content",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "answerHash",
+              "type": "string"
+            },
+            {
+              "internalType": "address",
+              "name": "nftAddress",
+              "type": "address"
+            }
+          ],
+          "internalType": "struct CryptoRedPacks.TaskCondition",
+          "name": "condition",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "_packId",
+          "type": "bytes32"
+        }
+      ],
+      "name": "refundExpired",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_time",
+          "type": "uint256"
+        }
+      ],
+      "name": "setMinExpireTime",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_fee",
+          "type": "uint256"
+        }
+      ],
+      "name": "setPlatformFee",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "totalAmountDistributed",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "totalClaims",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "totalRedPacksCreated",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0xd319d7ae1928dd9709098886cd11f4bc6ed54dffe3341762ea1c1cb5697c3dc8",
+  "receipt": {
+    "to": null,
+    "from": "0x11B7B905a117DAC2333BF913956530826B816761",
+    "contractAddress": "0xE2F5afAbBF657ED4CC66B0C359d4158E3dC91959",
+    "transactionIndex": 0,
+    "gasUsed": "3010596",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0x0ad6219562130fb12b32c3bcbd07ed6c393320d39d02491cd19605186bb56096",
+    "transactionHash": "0xd319d7ae1928dd9709098886cd11f4bc6ed54dffe3341762ea1c1cb5697c3dc8",
+    "logs": [],
+    "blockNumber": 1830,
+    "cumulativeGasUsed": "3010596",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [
+    100,
+    0
+  ],
+  "numDeployments": 1,
+  "solcInputHash": "35926da2fcb8954a9cd498a865ca35b7",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.20+commit.a1b79de6\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_platformFee\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"_minExpireTime\",\"type\":\"uint256\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[],\"name\":\"ECDSAInvalidSignature\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"length\",\"type\":\"uint256\"}],\"name\":\"ECDSAInvalidSignatureLength\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"s\",\"type\":\"bytes32\"}],\"name\":\"ECDSAInvalidSignatureS\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"bytes32\",\"name\":\"packId\",\"type\":\"bytes32\"},{\"indexed\":false,\"internalType\":\"address\",\"name\":\"recipient\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"RedPackClaimed\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"bytes32\",\"name\":\"packId\",\"type\":\"bytes32\"},{\"indexed\":false,\"internalType\":\"address\",\"name\":\"creator\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"enum CryptoRedPacks.RedPackType\",\"name\":\"packType\",\"type\":\"uint8\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"totalAmount\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"totalCount\",\"type\":\"uint256\"}],\"name\":\"RedPackCreated\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":false,\"internalType\":\"bytes32\",\"name\":\"packId\",\"type\":\"bytes32\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"refundAmount\",\"type\":\"uint256\"}],\"name\":\"RedPackExpired\",\"type\":\"event\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"_packId\",\"type\":\"bytes32\"},{\"internalType\":\"address\",\"name\":\"_user\",\"type\":\"address\"}],\"name\":\"checkTaskCondition\",\"outputs\":[{\"internalType\":\"bool\",\"name\":\"\",\"type\":\"bool\"},{\"internalType\":\"string\",\"name\":\"\",\"type\":\"string\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"_packId\",\"type\":\"bytes32\"},{\"internalType\":\"string\",\"name\":\"_answer\",\"type\":\"string\"},{\"internalType\":\"bytes\",\"name\":\"_socialProof\",\"type\":\"bytes\"}],\"name\":\"claimRedPack\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"enum CryptoRedPacks.RedPackType\",\"name\":\"_packType\",\"type\":\"uint8\"},{\"internalType\":\"address\",\"name\":\"_tokenAddress\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"_totalAmount\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"_totalCount\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"_expireTime\",\"type\":\"uint256\"},{\"components\":[{\"internalType\":\"enum CryptoRedPacks.TaskType\",\"name\":\"taskType\",\"type\":\"uint8\"},{\"internalType\":\"string\",\"name\":\"content\",\"type\":\"string\"},{\"internalType\":\"string\",\"name\":\"answerHash\",\"type\":\"string\"},{\"internalType\":\"address\",\"name\":\"nftAddress\",\"type\":\"address\"}],\"internalType\":\"struct CryptoRedPacks.TaskCondition\",\"name\":\"_condition\",\"type\":\"tuple\"}],\"name\":\"createRedPack\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"payable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_user\",\"type\":\"address\"}],\"name\":\"getAvailableRedPacks\",\"outputs\":[{\"internalType\":\"bytes32[]\",\"name\":\"\",\"type\":\"bytes32[]\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"_packId\",\"type\":\"bytes32\"}],\"name\":\"getLuckiestRecipient\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getPlatformStats\",\"outputs\":[{\"components\":[{\"internalType\":\"uint256\",\"name\":\"totalRedPacks\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"activeRedPacks\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"totalAmountDistributed\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"totalClaims\",\"type\":\"uint256\"}],\"internalType\":\"struct CryptoRedPacks.RedPackStats\",\"name\":\"\",\"type\":\"tuple\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"_packId\",\"type\":\"bytes32\"}],\"name\":\"getRecipients\",\"outputs\":[{\"internalType\":\"address[]\",\"name\":\"\",\"type\":\"address[]\"},{\"internalType\":\"uint256[]\",\"name\":\"\",\"type\":\"uint256[]\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"_packId\",\"type\":\"bytes32\"}],\"name\":\"getRedPackBasicInfo\",\"outputs\":[{\"components\":[{\"internalType\":\"bytes32\",\"name\":\"packId\",\"type\":\"bytes32\"},{\"internalType\":\"address\",\"name\":\"creator\",\"type\":\"address\"},{\"internalType\":\"enum CryptoRedPacks.RedPackType\",\"name\":\"packType\",\"type\":\"uint8\"},{\"internalType\":\"address\",\"name\":\"tokenAddress\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"totalAmount\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"remainingAmount\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"totalCount\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"remainingCount\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"createTime\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"expireTime\",\"type\":\"uint256\"},{\"components\":[{\"internalType\":\"enum CryptoRedPacks.TaskType\",\"name\":\"taskType\",\"type\":\"uint8\"},{\"internalType\":\"string\",\"name\":\"content\",\"type\":\"string\"},{\"internalType\":\"string\",\"name\":\"answerHash\",\"type\":\"string\"},{\"internalType\":\"address\",\"name\":\"nftAddress\",\"type\":\"address\"}],\"internalType\":\"struct CryptoRedPacks.TaskCondition\",\"name\":\"condition\",\"type\":\"tuple\"},{\"internalType\":\"bool\",\"name\":\"isExpired\",\"type\":\"bool\"},{\"internalType\":\"bool\",\"name\":\"isCompleted\",\"type\":\"bool\"}],\"internalType\":\"struct CryptoRedPacks.RedPackBasicInfo\",\"name\":\"\",\"type\":\"tuple\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"_packId\",\"type\":\"bytes32\"}],\"name\":\"getRedPackClaimDetails\",\"outputs\":[{\"internalType\":\"address[]\",\"name\":\"\",\"type\":\"address[]\"},{\"internalType\":\"uint256[]\",\"name\":\"\",\"type\":\"uint256[]\"},{\"internalType\":\"uint256[]\",\"name\":\"\",\"type\":\"uint256[]\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"_packId\",\"type\":\"bytes32\"},{\"internalType\":\"address\",\"name\":\"_user\",\"type\":\"address\"}],\"name\":\"getUserClaimInfo\",\"outputs\":[{\"components\":[{\"internalType\":\"bool\",\"name\":\"hasClaimed\",\"type\":\"bool\"},{\"internalType\":\"uint256\",\"name\":\"claimedAmount\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"canClaim\",\"type\":\"bool\"},{\"internalType\":\"string\",\"name\":\"claimStatus\",\"type\":\"string\"}],\"internalType\":\"struct CryptoRedPacks.UserClaimInfo\",\"name\":\"\",\"type\":\"tuple\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_user\",\"type\":\"address\"}],\"name\":\"getUserClaimedRedPacks\",\"outputs\":[{\"internalType\":\"bytes32[]\",\"name\":\"\",\"type\":\"bytes32[]\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_user\",\"type\":\"address\"}],\"name\":\"getUserCreatedRedPacks\",\"outputs\":[{\"internalType\":\"bytes32[]\",\"name\":\"\",\"type\":\"bytes32[]\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"minExpireTime\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"platformFee\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"redPackList\",\"outputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"name\":\"redPackSeeds\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"\",\"type\":\"bytes32\"}],\"name\":\"redPacks\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"creator\",\"type\":\"address\"},{\"internalType\":\"enum CryptoRedPacks.RedPackType\",\"name\":\"packType\",\"type\":\"uint8\"},{\"internalType\":\"address\",\"name\":\"tokenAddress\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"totalAmount\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"remainingAmount\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"totalCount\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"remainingCount\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"createTime\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"expireTime\",\"type\":\"uint256\"},{\"components\":[{\"internalType\":\"enum CryptoRedPacks.TaskType\",\"name\":\"taskType\",\"type\":\"uint8\"},{\"internalType\":\"string\",\"name\":\"content\",\"type\":\"string\"},{\"internalType\":\"string\",\"name\":\"answerHash\",\"type\":\"string\"},{\"internalType\":\"address\",\"name\":\"nftAddress\",\"type\":\"address\"}],\"internalType\":\"struct CryptoRedPacks.TaskCondition\",\"name\":\"condition\",\"type\":\"tuple\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"bytes32\",\"name\":\"_packId\",\"type\":\"bytes32\"}],\"name\":\"refundExpired\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_time\",\"type\":\"uint256\"}],\"name\":\"setMinExpireTime\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_fee\",\"type\":\"uint256\"}],\"name\":\"setPlatformFee\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"totalAmountDistributed\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"totalClaims\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"totalRedPacksCreated\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"}],\"devdoc\":{\"errors\":{\"ECDSAInvalidSignature()\":[{\"details\":\"The signature derives the `address(0)`.\"}],\"ECDSAInvalidSignatureLength(uint256)\":[{\"details\":\"The signature has an invalid length.\"}],\"ECDSAInvalidSignatureS(bytes32)\":[{\"details\":\"The signature has an S value that is in the upper half order.\"}]},\"kind\":\"dev\",\"methods\":{\"checkTaskCondition(bytes32,address)\":{\"details\":\"\\u68c0\\u67e5\\u7528\\u6237\\u662f\\u5426\\u6ee1\\u8db3\\u4efb\\u52a1\\u6761\\u4ef6\\uff08\\u9884\\u89c8\\uff09\"},\"getAvailableRedPacks(address)\":{\"details\":\"\\u83b7\\u53d6\\u53ef\\u9886\\u53d6\\u7684\\u7ea2\\u5305\\u5217\\u8868\"},\"getPlatformStats()\":{\"details\":\"\\u83b7\\u53d6\\u5e73\\u53f0\\u6574\\u4f53\\u7edf\\u8ba1\"},\"getRedPackBasicInfo(bytes32)\":{\"details\":\"\\u83b7\\u53d6\\u7ea2\\u5305\\u57fa\\u672c\\u4fe1\\u606f\"},\"getRedPackClaimDetails(bytes32)\":{\"details\":\"\\u83b7\\u53d6\\u7ea2\\u5305\\u7684\\u8be6\\u7ec6\\u9886\\u53d6\\u8bb0\\u5f55\"},\"getUserClaimInfo(bytes32,address)\":{\"details\":\"\\u83b7\\u53d6\\u7528\\u6237\\u5728\\u5f53\\u524d\\u7ea2\\u5305\\u7684\\u9886\\u53d6\\u4fe1\\u606f\"},\"getUserClaimedRedPacks(address)\":{\"details\":\"\\u83b7\\u53d6\\u7528\\u6237\\u9886\\u53d6\\u8fc7\\u7684\\u7ea2\\u5305\\u5217\\u8868\"},\"getUserCreatedRedPacks(address)\":{\"details\":\"\\u83b7\\u53d6\\u7528\\u6237\\u521b\\u5efa\\u7684\\u7ea2\\u5305\\u5217\\u8868\"}},\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/CryptoRedPacks.sol\":\"CryptoRedPacks\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[]},\"sources\":{\"@openzeppelin/contracts/security/ReentrancyGuard.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\r\\n// OpenZeppelin Contracts (last updated v4.9.0) (security/ReentrancyGuard.sol)\\r\\n\\r\\npragma solidity ^0.8.0;\\r\\n\\r\\n/**\\r\\n * @dev Contract module that helps prevent reentrant calls to a function.\\r\\n *\\r\\n * Inheriting from `ReentrancyGuard` will make the {nonReentrant} modifier\\r\\n * available, which can be applied to functions to make sure there are no nested\\r\\n * (reentrant) calls to them.\\r\\n *\\r\\n * Note that because there is a single `nonReentrant` guard, functions marked as\\r\\n * `nonReentrant` may not call one another. This can be worked around by making\\r\\n * those functions `private`, and then adding `external` `nonReentrant` entry\\r\\n * points to them.\\r\\n *\\r\\n * TIP: If you would like to learn more about reentrancy and alternative ways\\r\\n * to protect against it, check out our blog post\\r\\n * https://blog.openzeppelin.com/reentrancy-after-istanbul/[Reentrancy After Istanbul].\\r\\n */\\r\\nabstract contract ReentrancyGuard {\\r\\n    // Booleans are more expensive than uint256 or any type that takes up a full\\r\\n    // word because each write operation emits an extra SLOAD to first read the\\r\\n    // slot's contents, replace the bits taken up by the boolean, and then write\\r\\n    // back. This is the compiler's defense against contract upgrades and\\r\\n    // pointer aliasing, and it cannot be disabled.\\r\\n\\r\\n    // The values being non-zero value makes deployment a bit more expensive,\\r\\n    // but in exchange the refund on every call to nonReentrant will be lower in\\r\\n    // amount. Since refunds are capped to a percentage of the total\\r\\n    // transaction's gas, it is best to keep them low in cases like this one, to\\r\\n    // increase the likelihood of the full refund coming into effect.\\r\\n    uint256 private constant _NOT_ENTERED = 1;\\r\\n    uint256 private constant _ENTERED = 2;\\r\\n\\r\\n    uint256 private _status;\\r\\n\\r\\n    constructor() {\\r\\n        _status = _NOT_ENTERED;\\r\\n    }\\r\\n\\r\\n    /**\\r\\n     * @dev Prevents a contract from calling itself, directly or indirectly.\\r\\n     * Calling a `nonReentrant` function from another `nonReentrant`\\r\\n     * function is not supported. It is possible to prevent this from happening\\r\\n     * by making the `nonReentrant` function external, and making it call a\\r\\n     * `private` function that does the actual work.\\r\\n     */\\r\\n    modifier nonReentrant() {\\r\\n        _nonReentrantBefore();\\r\\n        _;\\r\\n        _nonReentrantAfter();\\r\\n    }\\r\\n\\r\\n    function _nonReentrantBefore() private {\\r\\n        // On the first call to nonReentrant, _status will be _NOT_ENTERED\\r\\n        require(_status != _ENTERED, \\\"ReentrancyGuard: reentrant call\\\");\\r\\n\\r\\n        // Any calls to nonReentrant after this point will fail\\r\\n        _status = _ENTERED;\\r\\n    }\\r\\n\\r\\n    function _nonReentrantAfter() private {\\r\\n        // By storing the original value once again, a refund is triggered (see\\r\\n        // https://eips.ethereum.org/EIPS/eip-2200)\\r\\n        _status = _NOT_ENTERED;\\r\\n    }\\r\\n\\r\\n    /**\\r\\n     * @dev Returns true if the reentrancy guard is currently set to \\\"entered\\\", which indicates there is a\\r\\n     * `nonReentrant` function in the call stack.\\r\\n     */\\r\\n    function _reentrancyGuardEntered() internal view returns (bool) {\\r\\n        return _status == _ENTERED;\\r\\n    }\\r\\n}\\r\\n\",\"keccak256\":\"0xbec94e472f5fde800401cdc48fe89c0260ab92b22965ddce17a715f9825b4f12\",\"license\":\"MIT\"},\"@openzeppelin/contracts/token/ERC20/IERC20.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (token/ERC20/IERC20.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Interface of the ERC20 standard as defined in the EIP.\\n */\\ninterface IERC20 {\\n    /**\\n     * @dev Emitted when `value` tokens are moved from one account (`from`) to\\n     * another (`to`).\\n     *\\n     * Note that `value` may be zero.\\n     */\\n    event Transfer(address indexed from, address indexed to, uint256 value);\\n\\n    /**\\n     * @dev Emitted when the allowance of a `spender` for an `owner` is set by\\n     * a call to {approve}. `value` is the new allowance.\\n     */\\n    event Approval(address indexed owner, address indexed spender, uint256 value);\\n\\n    /**\\n     * @dev Returns the value of tokens in existence.\\n     */\\n    function totalSupply() external view returns (uint256);\\n\\n    /**\\n     * @dev Returns the value of tokens owned by `account`.\\n     */\\n    function balanceOf(address account) external view returns (uint256);\\n\\n    /**\\n     * @dev Moves a `value` amount of tokens from the caller's account to `to`.\\n     *\\n     * Returns a boolean value indicating whether the operation succeeded.\\n     *\\n     * Emits a {Transfer} event.\\n     */\\n    function transfer(address to, uint256 value) external returns (bool);\\n\\n    /**\\n     * @dev Returns the remaining number of tokens that `spender` will be\\n     * allowed to spend on behalf of `owner` through {transferFrom}. This is\\n     * zero by default.\\n     *\\n     * This value changes when {approve} or {transferFrom} are called.\\n     */\\n    function allowance(address owner, address spender) external view returns (uint256);\\n\\n    /**\\n     * @dev Sets a `value` amount of tokens as the allowance of `spender` over the\\n     * caller's tokens.\\n     *\\n     * Returns a boolean value indicating whether the operation succeeded.\\n     *\\n     * IMPORTANT: Beware that changing an allowance with this method brings the risk\\n     * that someone may use both the old and the new allowance by unfortunate\\n     * transaction ordering. One possible solution to mitigate this race\\n     * condition is to first reduce the spender's allowance to 0 and set the\\n     * desired value afterwards:\\n     * https://github.com/ethereum/EIPs/issues/20#issuecomment-263524729\\n     *\\n     * Emits an {Approval} event.\\n     */\\n    function approve(address spender, uint256 value) external returns (bool);\\n\\n    /**\\n     * @dev Moves a `value` amount of tokens from `from` to `to` using the\\n     * allowance mechanism. `value` is then deducted from the caller's\\n     * allowance.\\n     *\\n     * Returns a boolean value indicating whether the operation succeeded.\\n     *\\n     * Emits a {Transfer} event.\\n     */\\n    function transferFrom(address from, address to, uint256 value) external returns (bool);\\n}\\n\",\"keccak256\":\"0xc6a8ff0ea489379b61faa647490411b80102578440ab9d84e9a957cc12164e70\",\"license\":\"MIT\"},\"@openzeppelin/contracts/token/ERC721/IERC721.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (token/ERC721/IERC721.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {IERC165} from \\\"../../utils/introspection/IERC165.sol\\\";\\n\\n/**\\n * @dev Required interface of an ERC721 compliant contract.\\n */\\ninterface IERC721 is IERC165 {\\n    /**\\n     * @dev Emitted when `tokenId` token is transferred from `from` to `to`.\\n     */\\n    event Transfer(address indexed from, address indexed to, uint256 indexed tokenId);\\n\\n    /**\\n     * @dev Emitted when `owner` enables `approved` to manage the `tokenId` token.\\n     */\\n    event Approval(address indexed owner, address indexed approved, uint256 indexed tokenId);\\n\\n    /**\\n     * @dev Emitted when `owner` enables or disables (`approved`) `operator` to manage all of its assets.\\n     */\\n    event ApprovalForAll(address indexed owner, address indexed operator, bool approved);\\n\\n    /**\\n     * @dev Returns the number of tokens in ``owner``'s account.\\n     */\\n    function balanceOf(address owner) external view returns (uint256 balance);\\n\\n    /**\\n     * @dev Returns the owner of the `tokenId` token.\\n     *\\n     * Requirements:\\n     *\\n     * - `tokenId` must exist.\\n     */\\n    function ownerOf(uint256 tokenId) external view returns (address owner);\\n\\n    /**\\n     * @dev Safely transfers `tokenId` token from `from` to `to`.\\n     *\\n     * Requirements:\\n     *\\n     * - `from` cannot be the zero address.\\n     * - `to` cannot be the zero address.\\n     * - `tokenId` token must exist and be owned by `from`.\\n     * - If the caller is not `from`, it must be approved to move this token by either {approve} or {setApprovalForAll}.\\n     * - If `to` refers to a smart contract, it must implement {IERC721Receiver-onERC721Received}, which is called upon\\n     *   a safe transfer.\\n     *\\n     * Emits a {Transfer} event.\\n     */\\n    function safeTransferFrom(address from, address to, uint256 tokenId, bytes calldata data) external;\\n\\n    /**\\n     * @dev Safely transfers `tokenId` token from `from` to `to`, checking first that contract recipients\\n     * are aware of the ERC721 protocol to prevent tokens from being forever locked.\\n     *\\n     * Requirements:\\n     *\\n     * - `from` cannot be the zero address.\\n     * - `to` cannot be the zero address.\\n     * - `tokenId` token must exist and be owned by `from`.\\n     * - If the caller is not `from`, it must have been allowed to move this token by either {approve} or\\n     *   {setApprovalForAll}.\\n     * - If `to` refers to a smart contract, it must implement {IERC721Receiver-onERC721Received}, which is called upon\\n     *   a safe transfer.\\n     *\\n     * Emits a {Transfer} event.\\n     */\\n    function safeTransferFrom(address from, address to, uint256 tokenId) external;\\n\\n    /**\\n     * @dev Transfers `tokenId` token from `from` to `to`.\\n     *\\n     * WARNING: Note that the caller is responsible to confirm that the recipient is capable of receiving ERC721\\n     * or else they may be permanently lost. Usage of {safeTransferFrom} prevents loss, though the caller must\\n     * understand this adds an external call which potentially creates a reentrancy vulnerability.\\n     *\\n     * Requirements:\\n     *\\n     * - `from` cannot be the zero address.\\n     * - `to` cannot be the zero address.\\n     * - `tokenId` token must be owned by `from`.\\n     * - If the caller is not `from`, it must be approved to move this token by either {approve} or {setApprovalForAll}.\\n     *\\n     * Emits a {Transfer} event.\\n     */\\n    function transferFrom(address from, address to, uint256 tokenId) external;\\n\\n    /**\\n     * @dev Gives permission to `to` to transfer `tokenId` token to another account.\\n     * The approval is cleared when the token is transferred.\\n     *\\n     * Only a single account can be approved at a time, so approving the zero address clears previous approvals.\\n     *\\n     * Requirements:\\n     *\\n     * - The caller must own the token or be an approved operator.\\n     * - `tokenId` must exist.\\n     *\\n     * Emits an {Approval} event.\\n     */\\n    function approve(address to, uint256 tokenId) external;\\n\\n    /**\\n     * @dev Approve or remove `operator` as an operator for the caller.\\n     * Operators can call {transferFrom} or {safeTransferFrom} for any token owned by the caller.\\n     *\\n     * Requirements:\\n     *\\n     * - The `operator` cannot be the address zero.\\n     *\\n     * Emits an {ApprovalForAll} event.\\n     */\\n    function setApprovalForAll(address operator, bool approved) external;\\n\\n    /**\\n     * @dev Returns the account approved for `tokenId` token.\\n     *\\n     * Requirements:\\n     *\\n     * - `tokenId` must exist.\\n     */\\n    function getApproved(uint256 tokenId) external view returns (address operator);\\n\\n    /**\\n     * @dev Returns if the `operator` is allowed to manage all of the assets of `owner`.\\n     *\\n     * See {setApprovalForAll}\\n     */\\n    function isApprovedForAll(address owner, address operator) external view returns (bool);\\n}\\n\",\"keccak256\":\"0x5ef46daa3b58ef2702279d514780316efaa952915ee1aa3396f041ee2982b0b4\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/cryptography/ECDSA.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (utils/cryptography/ECDSA.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Elliptic Curve Digital Signature Algorithm (ECDSA) operations.\\n *\\n * These functions can be used to verify that a message was signed by the holder\\n * of the private keys of a given address.\\n */\\nlibrary ECDSA {\\n    enum RecoverError {\\n        NoError,\\n        InvalidSignature,\\n        InvalidSignatureLength,\\n        InvalidSignatureS\\n    }\\n\\n    /**\\n     * @dev The signature derives the `address(0)`.\\n     */\\n    error ECDSAInvalidSignature();\\n\\n    /**\\n     * @dev The signature has an invalid length.\\n     */\\n    error ECDSAInvalidSignatureLength(uint256 length);\\n\\n    /**\\n     * @dev The signature has an S value that is in the upper half order.\\n     */\\n    error ECDSAInvalidSignatureS(bytes32 s);\\n\\n    /**\\n     * @dev Returns the address that signed a hashed message (`hash`) with `signature` or an error. This will not\\n     * return address(0) without also returning an error description. Errors are documented using an enum (error type)\\n     * and a bytes32 providing additional information about the error.\\n     *\\n     * If no error is returned, then the address can be used for verification purposes.\\n     *\\n     * The `ecrecover` EVM precompile allows for malleable (non-unique) signatures:\\n     * this function rejects them by requiring the `s` value to be in the lower\\n     * half order, and the `v` value to be either 27 or 28.\\n     *\\n     * IMPORTANT: `hash` _must_ be the result of a hash operation for the\\n     * verification to be secure: it is possible to craft signatures that\\n     * recover to arbitrary addresses for non-hashed data. A safe way to ensure\\n     * this is by receiving a hash of the original message (which may otherwise\\n     * be too long), and then calling {MessageHashUtils-toEthSignedMessageHash} on it.\\n     *\\n     * Documentation for signature generation:\\n     * - with https://web3js.readthedocs.io/en/v1.3.4/web3-eth-accounts.html#sign[Web3.js]\\n     * - with https://docs.ethers.io/v5/api/signer/#Signer-signMessage[ethers]\\n     */\\n    function tryRecover(bytes32 hash, bytes memory signature) internal pure returns (address, RecoverError, bytes32) {\\n        if (signature.length == 65) {\\n            bytes32 r;\\n            bytes32 s;\\n            uint8 v;\\n            // ecrecover takes the signature parameters, and the only way to get them\\n            // currently is to use assembly.\\n            /// @solidity memory-safe-assembly\\n            assembly {\\n                r := mload(add(signature, 0x20))\\n                s := mload(add(signature, 0x40))\\n                v := byte(0, mload(add(signature, 0x60)))\\n            }\\n            return tryRecover(hash, v, r, s);\\n        } else {\\n            return (address(0), RecoverError.InvalidSignatureLength, bytes32(signature.length));\\n        }\\n    }\\n\\n    /**\\n     * @dev Returns the address that signed a hashed message (`hash`) with\\n     * `signature`. This address can then be used for verification purposes.\\n     *\\n     * The `ecrecover` EVM precompile allows for malleable (non-unique) signatures:\\n     * this function rejects them by requiring the `s` value to be in the lower\\n     * half order, and the `v` value to be either 27 or 28.\\n     *\\n     * IMPORTANT: `hash` _must_ be the result of a hash operation for the\\n     * verification to be secure: it is possible to craft signatures that\\n     * recover to arbitrary addresses for non-hashed data. A safe way to ensure\\n     * this is by receiving a hash of the original message (which may otherwise\\n     * be too long), and then calling {MessageHashUtils-toEthSignedMessageHash} on it.\\n     */\\n    function recover(bytes32 hash, bytes memory signature) internal pure returns (address) {\\n        (address recovered, RecoverError error, bytes32 errorArg) = tryRecover(hash, signature);\\n        _throwError(error, errorArg);\\n        return recovered;\\n    }\\n\\n    /**\\n     * @dev Overload of {ECDSA-tryRecover} that receives the `r` and `vs` short-signature fields separately.\\n     *\\n     * See https://eips.ethereum.org/EIPS/eip-2098[EIP-2098 short signatures]\\n     */\\n    function tryRecover(bytes32 hash, bytes32 r, bytes32 vs) internal pure returns (address, RecoverError, bytes32) {\\n        unchecked {\\n            bytes32 s = vs & bytes32(0x7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff);\\n            // We do not check for an overflow here since the shift operation results in 0 or 1.\\n            uint8 v = uint8((uint256(vs) >> 255) + 27);\\n            return tryRecover(hash, v, r, s);\\n        }\\n    }\\n\\n    /**\\n     * @dev Overload of {ECDSA-recover} that receives the `r and `vs` short-signature fields separately.\\n     */\\n    function recover(bytes32 hash, bytes32 r, bytes32 vs) internal pure returns (address) {\\n        (address recovered, RecoverError error, bytes32 errorArg) = tryRecover(hash, r, vs);\\n        _throwError(error, errorArg);\\n        return recovered;\\n    }\\n\\n    /**\\n     * @dev Overload of {ECDSA-tryRecover} that receives the `v`,\\n     * `r` and `s` signature fields separately.\\n     */\\n    function tryRecover(\\n        bytes32 hash,\\n        uint8 v,\\n        bytes32 r,\\n        bytes32 s\\n    ) internal pure returns (address, RecoverError, bytes32) {\\n        // EIP-2 still allows signature malleability for ecrecover(). Remove this possibility and make the signature\\n        // unique. Appendix F in the Ethereum Yellow paper (https://ethereum.github.io/yellowpaper/paper.pdf), defines\\n        // the valid range for s in (301): 0 < s < secp256k1n \\u00f7 2 + 1, and for v in (302): v \\u2208 {27, 28}. Most\\n        // signatures from current libraries generate a unique signature with an s-value in the lower half order.\\n        //\\n        // If your library generates malleable signatures, such as s-values in the upper range, calculate a new s-value\\n        // with 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141 - s1 and flip v from 27 to 28 or\\n        // vice versa. If your library also generates signatures with 0/1 for v instead 27/28, add 27 to v to accept\\n        // these malleable signatures as well.\\n        if (uint256(s) > 0x7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF5D576E7357A4501DDFE92F46681B20A0) {\\n            return (address(0), RecoverError.InvalidSignatureS, s);\\n        }\\n\\n        // If the signature is valid (and not malleable), return the signer address\\n        address signer = ecrecover(hash, v, r, s);\\n        if (signer == address(0)) {\\n            return (address(0), RecoverError.InvalidSignature, bytes32(0));\\n        }\\n\\n        return (signer, RecoverError.NoError, bytes32(0));\\n    }\\n\\n    /**\\n     * @dev Overload of {ECDSA-recover} that receives the `v`,\\n     * `r` and `s` signature fields separately.\\n     */\\n    function recover(bytes32 hash, uint8 v, bytes32 r, bytes32 s) internal pure returns (address) {\\n        (address recovered, RecoverError error, bytes32 errorArg) = tryRecover(hash, v, r, s);\\n        _throwError(error, errorArg);\\n        return recovered;\\n    }\\n\\n    /**\\n     * @dev Optionally reverts with the corresponding custom error according to the `error` argument provided.\\n     */\\n    function _throwError(RecoverError error, bytes32 errorArg) private pure {\\n        if (error == RecoverError.NoError) {\\n            return; // no error: do nothing\\n        } else if (error == RecoverError.InvalidSignature) {\\n            revert ECDSAInvalidSignature();\\n        } else if (error == RecoverError.InvalidSignatureLength) {\\n            revert ECDSAInvalidSignatureLength(uint256(errorArg));\\n        } else if (error == RecoverError.InvalidSignatureS) {\\n            revert ECDSAInvalidSignatureS(errorArg);\\n        }\\n    }\\n}\\n\",\"keccak256\":\"0xeed0a08b0b091f528356cbc7245891a4c748682d4f6a18055e8e6ca77d12a6cf\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/introspection/IERC165.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (utils/introspection/IERC165.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Interface of the ERC165 standard, as defined in the\\n * https://eips.ethereum.org/EIPS/eip-165[EIP].\\n *\\n * Implementers can declare support of contract interfaces, which can then be\\n * queried by others ({ERC165Checker}).\\n *\\n * For an implementation, see {ERC165}.\\n */\\ninterface IERC165 {\\n    /**\\n     * @dev Returns true if this contract implements the interface defined by\\n     * `interfaceId`. See the corresponding\\n     * https://eips.ethereum.org/EIPS/eip-165#how-interfaces-are-identified[EIP section]\\n     * to learn more about how these ids are created.\\n     *\\n     * This function call must use less than 30 000 gas.\\n     */\\n    function supportsInterface(bytes4 interfaceId) external view returns (bool);\\n}\\n\",\"keccak256\":\"0x4296879f55019b23e135000eb36896057e7101fb7fb859c5ef690cf14643757b\",\"license\":\"MIT\"},\"contracts/CryptoRedPacks.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\r\\npragma solidity ^0.8.0;\\r\\n\\r\\nimport \\\"@openzeppelin/contracts/token/ERC20/IERC20.sol\\\";\\r\\nimport \\\"@openzeppelin/contracts/security/ReentrancyGuard.sol\\\";\\r\\nimport \\\"@openzeppelin/contracts/utils/cryptography/ECDSA.sol\\\";\\r\\nimport \\\"@openzeppelin/contracts/token/ERC721/IERC721.sol\\\";\\r\\n\\r\\ncontract CryptoRedPacks is ReentrancyGuard {\\r\\n    using ECDSA for bytes32;\\r\\n\\r\\n    // \\u5728\\u5408\\u7ea6\\u9876\\u90e8\\u6dfb\\u52a0\\u968f\\u673a\\u6570\\u76f8\\u5173\\u72b6\\u6001\\u53d8\\u91cf\\r\\n    uint256 private randomNonce;\\r\\n    mapping(bytes32 => uint256) public redPackSeeds;\\r\\n    \\r\\n    // \\u7ea2\\u5305\\u7ed3\\u6784\\u4f53\\r\\n    struct RedPack {\\r\\n        address creator;          // \\u521b\\u5efa\\u8005\\u5730\\u5740\\r\\n        RedPackType packType;     // \\u7ea2\\u5305\\u7c7b\\u578b\\r\\n        address tokenAddress;     // \\u4ee3\\u5e01\\u5730\\u5740(0x0\\u8868\\u793a\\u539f\\u751f\\u5e01)\\r\\n        uint256 totalAmount;      // \\u603b\\u91d1\\u989d\\r\\n        uint256 remainingAmount;  // \\u5269\\u4f59\\u91d1\\u989d\\r\\n        uint256 totalCount;       // \\u603b\\u6570\\u91cf\\r\\n        uint256 remainingCount;   // \\u5269\\u4f59\\u6570\\u91cf\\r\\n        uint256 createTime;       // \\u521b\\u5efa\\u65f6\\u95f4\\r\\n        uint256 expireTime;       // \\u8fc7\\u671f\\u65f6\\u95f4\\r\\n        TaskCondition condition;  // \\u4efb\\u52a1\\u6761\\u4ef6(\\u5982\\u679c\\u6709)\\r\\n        mapping(address => bool) claimed; // \\u5df2\\u9886\\u53d6\\u8bb0\\u5f55\\r\\n        mapping(address => uint256) amounts; // \\u9886\\u53d6\\u91d1\\u989d\\u8bb0\\u5f55\\r\\n        address[] recipients;     // \\u9886\\u53d6\\u8005\\u5217\\u8868\\r\\n    }\\r\\n    \\r\\n    // \\u7ea2\\u5305\\u7c7b\\u578b\\r\\n    enum RedPackType { \\r\\n        LUCKY,      // \\u62fc\\u624b\\u6c14\\u7ea2\\u5305\\r\\n        FIXED,      // \\u5b9a\\u989d\\u7ea2\\u5305\\r\\n        TASK        // \\u4efb\\u52a1\\u7ea2\\u5305\\r\\n    }\\r\\n    \\r\\n    // \\u4efb\\u52a1\\u6761\\u4ef6\\r\\n    struct TaskCondition {\\r\\n        TaskType taskType;    // \\u4efb\\u52a1\\u7c7b\\u578b\\r\\n        string content;       // \\u4efb\\u52a1\\u5185\\u5bb9(\\u95ee\\u9898/\\u63a8\\u6587\\u5185\\u5bb9\\u7b49)\\r\\n        string answerHash;    // \\u7b54\\u6848\\u54c8\\u5e0c(\\u5982\\u679c\\u662f\\u95ee\\u9898)\\r\\n        address nftAddress;   // NFT\\u5730\\u5740(\\u5982\\u679c\\u662fNFT\\u6301\\u6709\\u9a8c\\u8bc1)\\r\\n    }\\r\\n    \\r\\n    // \\u4efb\\u52a1\\u7c7b\\u578b\\r\\n    enum TaskType {\\r\\n        NONE,       // \\u65e0\\u4efb\\u52a1\\r\\n        SOCIAL,     // \\u793e\\u4ea4\\u4efb\\u52a1(\\u5206\\u4eab\\u63a8\\u6587\\u7b49)\\r\\n        NFT_HOLD,   // NFT\\u6301\\u6709\\u4efb\\u52a1\\r\\n        QUESTION    // \\u56de\\u7b54\\u95ee\\u9898\\r\\n    }\\r\\n\\r\\n    // \\u7ea2\\u5305\\u57fa\\u672c\\u4fe1\\u606f\\u7ed3\\u6784\\u4f53\\uff08\\u7528\\u4e8e\\u89c6\\u56fe\\u51fd\\u6570\\u8fd4\\u56de\\uff09\\r\\n    struct RedPackBasicInfo {\\r\\n        bytes32 packId;\\r\\n        address creator;\\r\\n        RedPackType packType;\\r\\n        address tokenAddress;\\r\\n        uint256 totalAmount;\\r\\n        uint256 remainingAmount;\\r\\n        uint256 totalCount;\\r\\n        uint256 remainingCount;\\r\\n        uint256 createTime;\\r\\n        uint256 expireTime;\\r\\n        TaskCondition condition;\\r\\n        bool isExpired;\\r\\n        bool isCompleted;\\r\\n    }\\r\\n\\r\\n    // \\u7528\\u6237\\u9886\\u53d6\\u4fe1\\u606f\\u7ed3\\u6784\\u4f53\\r\\n    struct UserClaimInfo {\\r\\n        bool hasClaimed;\\r\\n        uint256 claimedAmount;\\r\\n        bool canClaim;\\r\\n        string claimStatus;\\r\\n    }\\r\\n\\r\\n    // \\u7ea2\\u5305\\u7edf\\u8ba1\\u4fe1\\u606f\\u7ed3\\u6784\\u4f53\\r\\n    struct RedPackStats {\\r\\n        uint256 totalRedPacks;\\r\\n        uint256 activeRedPacks;\\r\\n        uint256 totalAmountDistributed;\\r\\n        uint256 totalClaims;\\r\\n    }\\r\\n    \\r\\n    // \\u5e73\\u53f0\\u8bbe\\u7f6e\\r\\n    address public owner;\\r\\n    uint256 public platformFee; // \\u5e73\\u53f0\\u624b\\u7eed\\u8d39(\\u767e\\u5206\\u6bd4)\\r\\n    uint256 public minExpireTime; // \\u6700\\u5c0f\\u8fc7\\u671f\\u65f6\\u95f4\\r\\n    \\r\\n    // \\u7ea2\\u5305\\u6620\\u5c04\\r\\n    mapping(bytes32 => RedPack) public redPacks;\\r\\n    bytes32[] public redPackList;\\r\\n\\r\\n    // \\u7edf\\u8ba1\\u4fe1\\u606f\\r\\n    uint256 public totalRedPacksCreated;\\r\\n    uint256 public totalAmountDistributed;\\r\\n    uint256 public totalClaims;\\r\\n    \\r\\n    // \\u4e8b\\u4ef6\\r\\n    event RedPackCreated(bytes32 packId, address creator, RedPackType packType, uint256 totalAmount, uint256 totalCount);\\r\\n    event RedPackClaimed(bytes32 packId, address recipient, uint256 amount);\\r\\n    event RedPackExpired(bytes32 packId, uint256 refundAmount);\\r\\n    \\r\\n    constructor(uint256 _platformFee, uint256 _minExpireTime) {\\r\\n        owner = msg.sender;\\r\\n        platformFee = _platformFee;\\r\\n        minExpireTime = _minExpireTime;\\r\\n    }\\r\\n    \\r\\n    // \\u521b\\u5efa\\u7ea2\\u5305\\r\\n    function createRedPack(\\r\\n        RedPackType _packType,\\r\\n        address _tokenAddress,\\r\\n        uint256 _totalAmount,\\r\\n        uint256 _totalCount,\\r\\n        uint256 _expireTime,\\r\\n        TaskCondition memory _condition\\r\\n    ) external payable nonReentrant returns (bytes32) {\\r\\n        require(_totalAmount > 0, \\\"Amount must be positive\\\");\\r\\n        require(_totalCount > 0, \\\"Count must be positive\\\");\\r\\n        require(_expireTime >= block.timestamp + minExpireTime, \\\"Expire time too short\\\");\\r\\n        \\r\\n        // \\u5904\\u7406\\u8d44\\u91d1\\r\\n        uint256 fee = _totalAmount * platformFee / 10000;\\r\\n        uint256 depositAmount = _totalAmount;\\r\\n        \\r\\n        if (_tokenAddress == address(0)) {\\r\\n            // \\u539f\\u751f\\u5e01\\r\\n            require(msg.value == depositAmount + fee, \\\"Incorrect ETH sent\\\");\\r\\n            // \\u624b\\u7eed\\u8d39\\u8f6c\\u5165\\u5e73\\u53f0\\r\\n            payable(owner).transfer(fee);\\r\\n        } else {\\r\\n            // ERC20\\u4ee3\\u5e01\\r\\n            IERC20 token = IERC20(_tokenAddress);\\r\\n            require(token.transferFrom(msg.sender, address(this), depositAmount), \\\"Token transfer failed\\\");\\r\\n            require(token.transferFrom(msg.sender, owner, fee), \\\"Fee transfer failed\\\");\\r\\n        }\\r\\n        \\r\\n        // \\u751f\\u6210\\u7ea2\\u5305ID\\r\\n        bytes32 packId = keccak256(abi.encodePacked(\\r\\n            msg.sender,\\r\\n            block.timestamp,\\r\\n            _totalAmount,\\r\\n            _totalCount,\\r\\n            _condition.taskType,\\r\\n            randomNonce++\\r\\n        ));\\r\\n\\r\\n        // \\u521d\\u59cb\\u5316\\u968f\\u673a\\u79cd\\u5b50\\r\\n        redPackSeeds[packId] = uint256(keccak256(abi.encodePacked(\\r\\n            blockhash(block.number - 1),\\r\\n            block.timestamp,\\r\\n            packId,\\r\\n            randomNonce\\r\\n        )));\\r\\n        \\r\\n        // \\u521b\\u5efa\\u7ea2\\u5305\\r\\n        RedPack storage newPack = redPacks[packId];\\r\\n        newPack.creator = msg.sender;\\r\\n        newPack.packType = _packType;\\r\\n        newPack.tokenAddress = _tokenAddress;\\r\\n        newPack.totalAmount = _totalAmount;\\r\\n        newPack.remainingAmount = _totalAmount;\\r\\n        newPack.totalCount = _totalCount;\\r\\n        newPack.remainingCount = _totalCount;\\r\\n        newPack.createTime = block.timestamp;\\r\\n        newPack.expireTime = _expireTime;\\r\\n        \\r\\n        if (_packType == RedPackType.TASK) {\\r\\n            require(_condition.taskType != TaskType.NONE, \\\"Task type required\\\");\\r\\n            newPack.condition = _condition;\\r\\n        }\\r\\n        \\r\\n        redPackList.push(packId);\\r\\n        totalRedPacksCreated++;\\r\\n\\r\\n        emit RedPackCreated(packId, msg.sender, _packType, _totalAmount, _totalCount);\\r\\n        \\r\\n        return packId;\\r\\n    }\\r\\n\\r\\n    // \\u6539\\u8fdb\\u7684\\u968f\\u673a\\u6570\\u751f\\u6210\\u51fd\\u6570\\r\\n    function _generateRandomAmount(\\r\\n        bytes32 _packId,\\r\\n        address _recipient,\\r\\n        uint256 _remainingAmount,\\r\\n        uint256 _remainingCount\\r\\n    ) private returns (uint256) {\\r\\n        // \\u66f4\\u65b0\\u968f\\u673a\\u79cd\\u5b50\\r\\n        redPackSeeds[_packId] = uint256(keccak256(abi.encodePacked(\\r\\n            redPackSeeds[_packId],\\r\\n            blockhash(block.number - 1),\\r\\n            block.timestamp,\\r\\n            _recipient,\\r\\n            _remainingCount\\r\\n        )));\\r\\n        \\r\\n        // \\u4f7f\\u7528\\u6539\\u8fdb\\u7684\\u968f\\u673a\\u7b97\\u6cd5\\r\\n        uint256 random = uint256(keccak256(abi.encodePacked(\\r\\n            redPackSeeds[_packId],\\r\\n            _remainingAmount,\\r\\n            _remainingCount\\r\\n        )));\\r\\n        \\r\\n        if (_remainingCount == 1) {\\r\\n            return _remainingAmount;\\r\\n        }\\r\\n        \\r\\n        // \\u4f7f\\u7528\\u66f4\\u516c\\u5e73\\u7684\\u968f\\u673a\\u5206\\u5e03\\u7b97\\u6cd5\\r\\n        // \\u786e\\u4fdd\\u6700\\u5c0f\\u91d1\\u989d\\u4e3a1\\uff0c\\u6700\\u5927\\u4e0d\\u8d85\\u8fc7\\u5269\\u4f59\\u91d1\\u989d\\u76842/remainingCount\\r\\n        uint256 maxPerPacket = _remainingAmount * 2 / _remainingCount;\\r\\n        uint256 minAmount = 1;\\r\\n        \\r\\n        // \\u8ba1\\u7b97\\u968f\\u673a\\u91d1\\u989d\\r\\n        uint256 amount = (random % (maxPerPacket - minAmount + 1)) + minAmount;\\r\\n        \\r\\n        // \\u786e\\u4fdd\\u4e0d\\u4f1a\\u8d85\\u8fc7\\u5269\\u4f59\\u91d1\\u989d\\r\\n        if (amount > _remainingAmount - (_remainingCount - 1)) {\\r\\n            amount = _remainingAmount - (_remainingCount - 1);\\r\\n        }\\r\\n        \\r\\n        // \\u786e\\u4fdd\\u4e0d\\u4f1a\\u4f4e\\u4e8e\\u6700\\u5c0f\\u91d1\\u989d\\r\\n        if (amount < minAmount) {\\r\\n            amount = minAmount;\\r\\n        }\\r\\n        \\r\\n        return amount;\\r\\n    }\\r\\n    \\r\\n    // \\u9886\\u53d6\\u7ea2\\u5305\\r\\n    function claimRedPack(\\r\\n        bytes32 _packId,\\r\\n        string memory _answer, // \\u7528\\u4e8e\\u95ee\\u9898\\u56de\\u7b54\\r\\n        bytes memory _socialProof // \\u7528\\u4e8e\\u793e\\u4ea4\\u4efb\\u52a1\\u9a8c\\u8bc1(\\u5982\\u7b7e\\u540d)\\r\\n    ) external nonReentrant {\\r\\n        RedPack storage pack = redPacks[_packId];\\r\\n        require(pack.creator != address(0), \\\"Red pack not found\\\");\\r\\n        require(block.timestamp < pack.expireTime, \\\"Red pack expired\\\");\\r\\n        require(!pack.claimed[msg.sender], \\\"Already claimed\\\");\\r\\n        require(pack.remainingCount > 0, \\\"No more red packs\\\");\\r\\n        \\r\\n        // \\u9a8c\\u8bc1\\u4efb\\u52a1\\u6761\\u4ef6\\r\\n        if (pack.packType == RedPackType.TASK) {\\r\\n            if (pack.condition.taskType == TaskType.QUESTION) {\\r\\n                require(keccak256(abi.encodePacked(_answer)) == keccak256(abi.encodePacked(pack.condition.answerHash)), \\\"Wrong answer\\\");\\r\\n            } else if (pack.condition.taskType == TaskType.NFT_HOLD) {\\r\\n                // \\u7b80\\u5316\\u7684NFT\\u6301\\u6709\\u9a8c\\u8bc1(\\u5b9e\\u9645\\u9700\\u8981\\u66f4\\u590d\\u6742\\u7684\\u9a8c\\u8bc1)\\r\\n                IERC721 nft = IERC721(pack.condition.nftAddress);\\r\\n                require(nft.balanceOf(msg.sender) > 0, \\\"NFT not held\\\");\\r\\n            } else if (pack.condition.taskType == TaskType.SOCIAL) {\\r\\n                // \\u9a8c\\u8bc1\\u793e\\u4ea4\\u4efb\\u52a1(\\u5982\\u9a8c\\u8bc1\\u7b7e\\u540d\\u8bc1\\u660e\\u7528\\u6237\\u53d1\\u5e03\\u4e86\\u63a8\\u6587)\\r\\n                // \\u8fd9\\u91cc\\u7b80\\u5316\\u5904\\u7406\\uff0c\\u5b9e\\u9645\\u9700\\u8981\\u66f4\\u590d\\u6742\\u7684\\u9a8c\\u8bc1\\u903b\\u8f91\\r\\n                bytes32 messageHash = keccak256(abi.encodePacked(msg.sender, pack.condition.content));\\r\\n                address signer = messageHash.recover(_socialProof);\\r\\n                require(signer == msg.sender, \\\"Invalid social proof\\\");\\r\\n            }\\r\\n        }\\r\\n        \\r\\n        // \\u8ba1\\u7b97\\u9886\\u53d6\\u91d1\\u989d\\r\\n        uint256 amount = 0;\\r\\n        \\r\\n        if (pack.packType == RedPackType.FIXED) {\\r\\n            // \\u5b9a\\u989d\\u7ea2\\u5305\\r\\n            amount = pack.totalAmount / pack.totalCount;\\r\\n        } else {\\r\\n            // \\u4f7f\\u7528\\u6539\\u8fdb\\u7684\\u968f\\u673a\\u7b97\\u6cd5\\r\\n            amount = _generateRandomAmount(\\r\\n                _packId,\\r\\n                msg.sender,\\r\\n                pack.remainingAmount,\\r\\n                pack.remainingCount\\r\\n            );\\r\\n        }\\r\\n        \\r\\n        // \\u66f4\\u65b0\\u7ea2\\u5305\\u72b6\\u6001\\r\\n        pack.remainingAmount -= amount;\\r\\n        pack.remainingCount -= 1;\\r\\n        pack.claimed[msg.sender] = true;\\r\\n        pack.amounts[msg.sender] = amount;\\r\\n        pack.recipients.push(msg.sender);\\r\\n\\r\\n        // \\u66f4\\u65b0\\u7edf\\u8ba1\\r\\n        totalAmountDistributed += amount;\\r\\n        totalClaims++;\\r\\n        \\r\\n        // \\u8f6c\\u8d26\\u7ed9\\u9886\\u53d6\\u8005\\r\\n        if (pack.tokenAddress == address(0)) {\\r\\n            payable(msg.sender).transfer(amount);\\r\\n        } else {\\r\\n            IERC20 token = IERC20(pack.tokenAddress);\\r\\n            require(token.transfer(msg.sender, amount), \\\"Token transfer failed\\\");\\r\\n        }\\r\\n        \\r\\n        emit RedPackClaimed(_packId, msg.sender, amount);\\r\\n    }\\r\\n    \\r\\n    // \\u8fc7\\u671f\\u7ea2\\u5305\\u9000\\u6b3e\\r\\n    function refundExpired(bytes32 _packId) external nonReentrant {\\r\\n        RedPack storage pack = redPacks[_packId];\\r\\n        require(pack.creator != address(0), \\\"Red pack not found\\\");\\r\\n        require(block.timestamp >= pack.expireTime, \\\"Not expired yet\\\");\\r\\n        require(pack.remainingAmount > 0, \\\"No remaining amount\\\");\\r\\n        \\r\\n        uint256 refundAmount = pack.remainingAmount;\\r\\n        pack.remainingAmount = 0;\\r\\n        \\r\\n        if (pack.tokenAddress == address(0)) {\\r\\n            payable(pack.creator).transfer(refundAmount);\\r\\n        } else {\\r\\n            IERC20 token = IERC20(pack.tokenAddress);\\r\\n            require(token.transfer(pack.creator, refundAmount), \\\"Token transfer failed\\\");\\r\\n        }\\r\\n        \\r\\n        emit RedPackExpired(_packId, refundAmount);\\r\\n    }\\r\\n    \\r\\n    // ==================== \\u89c6\\u56fe\\u51fd\\u6570 ====================\\r\\n\\r\\n    /**\\r\\n     * @dev \\u83b7\\u53d6\\u7ea2\\u5305\\u57fa\\u672c\\u4fe1\\u606f\\r\\n     */\\r\\n    function getRedPackBasicInfo(bytes32 _packId) public view returns (RedPackBasicInfo memory) {\\r\\n        RedPack storage pack = redPacks[_packId];\\r\\n        require(pack.creator != address(0), \\\"Red pack not found\\\");\\r\\n        \\r\\n        return RedPackBasicInfo({\\r\\n            packId: _packId,\\r\\n            creator: pack.creator,\\r\\n            packType: pack.packType,\\r\\n            tokenAddress: pack.tokenAddress,\\r\\n            totalAmount: pack.totalAmount,\\r\\n            remainingAmount: pack.remainingAmount,\\r\\n            totalCount: pack.totalCount,\\r\\n            remainingCount: pack.remainingCount,\\r\\n            createTime: pack.createTime,\\r\\n            expireTime: pack.expireTime,\\r\\n            condition: pack.condition,\\r\\n            isExpired: block.timestamp >= pack.expireTime,\\r\\n            isCompleted: pack.remainingCount == 0\\r\\n        });\\r\\n    }\\r\\n\\r\\n    /**\\r\\n     * @dev \\u83b7\\u53d6\\u7528\\u6237\\u5728\\u5f53\\u524d\\u7ea2\\u5305\\u7684\\u9886\\u53d6\\u4fe1\\u606f\\r\\n     */\\r\\n    function getUserClaimInfo(bytes32 _packId, address _user) public view returns (UserClaimInfo memory) {\\r\\n        RedPack storage pack = redPacks[_packId];\\r\\n        require(pack.creator != address(0), \\\"Red pack not found\\\");\\r\\n\\r\\n        bool hasClaimed = pack.claimed[_user];\\r\\n        uint256 claimedAmount = pack.amounts[_user];\\r\\n        bool canClaim = !hasClaimed && \\r\\n                       pack.remainingCount > 0 && \\r\\n                       block.timestamp < pack.expireTime;\\r\\n\\r\\n        string memory claimStatus;\\r\\n        if (hasClaimed) {\\r\\n            claimStatus = \\\"CLAIMED\\\";\\r\\n        } else if (block.timestamp >= pack.expireTime) {\\r\\n            claimStatus = \\\"EXPIRED\\\";\\r\\n        } else if (pack.remainingCount == 0) {\\r\\n            claimStatus = \\\"COMPLETED\\\";\\r\\n        } else {\\r\\n            claimStatus = \\\"AVAILABLE\\\";\\r\\n        }\\r\\n\\r\\n        return UserClaimInfo({\\r\\n            hasClaimed: hasClaimed,\\r\\n            claimedAmount: claimedAmount,\\r\\n            canClaim: canClaim,\\r\\n            claimStatus: claimStatus\\r\\n        });\\r\\n    }\\r\\n\\r\\n    /**\\r\\n     * @dev \\u83b7\\u53d6\\u5e73\\u53f0\\u6574\\u4f53\\u7edf\\u8ba1\\r\\n     */\\r\\n    function getPlatformStats() public view returns (RedPackStats memory) {\\r\\n        uint256 activeCount = 0;\\r\\n        for (uint256 i = 0; i < redPackList.length; i++) {\\r\\n            RedPack storage pack = redPacks[redPackList[i]];\\r\\n            if (pack.remainingCount > 0 && block.timestamp < pack.expireTime) {\\r\\n                activeCount++;\\r\\n            }\\r\\n        }\\r\\n\\r\\n        return RedPackStats({\\r\\n            totalRedPacks: totalRedPacksCreated,\\r\\n            activeRedPacks: activeCount,\\r\\n            totalAmountDistributed: totalAmountDistributed,\\r\\n            totalClaims: totalClaims\\r\\n        });\\r\\n    }\\r\\n\\r\\n    /**\\r\\n     * @dev \\u83b7\\u53d6\\u7528\\u6237\\u521b\\u5efa\\u7684\\u7ea2\\u5305\\u5217\\u8868\\r\\n     */\\r\\n    function getUserCreatedRedPacks(address _user) public view returns (bytes32[] memory) {\\r\\n        uint256 count = 0;\\r\\n        \\r\\n        // \\u5148\\u8ba1\\u7b97\\u6570\\u91cf\\r\\n        for (uint256 i = 0; i < redPackList.length; i++) {\\r\\n            if (redPacks[redPackList[i]].creator == _user) {\\r\\n                count++;\\r\\n            }\\r\\n        }\\r\\n        \\r\\n        // \\u518d\\u586b\\u5145\\u6570\\u7ec4\\r\\n        bytes32[] memory userPacks = new bytes32[](count);\\r\\n        uint256 index = 0;\\r\\n        for (uint256 i = 0; i < redPackList.length; i++) {\\r\\n            if (redPacks[redPackList[i]].creator == _user) {\\r\\n                userPacks[index] = redPackList[i];\\r\\n                index++;\\r\\n            }\\r\\n        }\\r\\n        \\r\\n        return userPacks;\\r\\n    }\\r\\n\\r\\n    /**\\r\\n     * @dev \\u83b7\\u53d6\\u7528\\u6237\\u9886\\u53d6\\u8fc7\\u7684\\u7ea2\\u5305\\u5217\\u8868\\r\\n     */\\r\\n    function getUserClaimedRedPacks(address _user) public view returns (bytes32[] memory) {\\r\\n        uint256 count = 0;\\r\\n        \\r\\n        // \\u5148\\u8ba1\\u7b97\\u6570\\u91cf\\r\\n        for (uint256 i = 0; i < redPackList.length; i++) {\\r\\n            if (redPacks[redPackList[i]].claimed[_user]) {\\r\\n                count++;\\r\\n            }\\r\\n        }\\r\\n        \\r\\n        // \\u518d\\u586b\\u5145\\u6570\\u7ec4\\r\\n        bytes32[] memory claimedPacks = new bytes32[](count);\\r\\n        uint256 index = 0;\\r\\n        for (uint256 i = 0; i < redPackList.length; i++) {\\r\\n            if (redPacks[redPackList[i]].claimed[_user]) {\\r\\n                claimedPacks[index] = redPackList[i];\\r\\n                index++;\\r\\n            }\\r\\n        }\\r\\n        \\r\\n        return claimedPacks;\\r\\n    }\\r\\n\\r\\n    /**\\r\\n     * @dev \\u83b7\\u53d6\\u53ef\\u9886\\u53d6\\u7684\\u7ea2\\u5305\\u5217\\u8868\\r\\n     */\\r\\n    function getAvailableRedPacks(address _user) public view returns (bytes32[] memory) {\\r\\n        uint256 count = 0;\\r\\n        \\r\\n        // \\u5148\\u8ba1\\u7b97\\u6570\\u91cf\\r\\n        for (uint256 i = 0; i < redPackList.length; i++) {\\r\\n            RedPack storage pack = redPacks[redPackList[i]];\\r\\n            if (!pack.claimed[_user] && \\r\\n                pack.remainingCount > 0 && \\r\\n                block.timestamp < pack.expireTime) {\\r\\n                count++;\\r\\n            }\\r\\n        }\\r\\n        \\r\\n        // \\u518d\\u586b\\u5145\\u6570\\u7ec4\\r\\n        bytes32[] memory availablePacks = new bytes32[](count);\\r\\n        uint256 index = 0;\\r\\n        for (uint256 i = 0; i < redPackList.length; i++) {\\r\\n            RedPack storage pack = redPacks[redPackList[i]];\\r\\n            if (!pack.claimed[_user] && \\r\\n                pack.remainingCount > 0 && \\r\\n                block.timestamp < pack.expireTime) {\\r\\n                availablePacks[index] = redPackList[i];\\r\\n                index++;\\r\\n            }\\r\\n        }\\r\\n        \\r\\n        return availablePacks;\\r\\n    }\\r\\n\\r\\n    /**\\r\\n     * @dev \\u83b7\\u53d6\\u7ea2\\u5305\\u7684\\u8be6\\u7ec6\\u9886\\u53d6\\u8bb0\\u5f55\\r\\n     */\\r\\n    function getRedPackClaimDetails(bytes32 _packId) public view returns (address[] memory, uint256[] memory, uint256[] memory) {\\r\\n        RedPack storage pack = redPacks[_packId];\\r\\n        require(pack.creator != address(0), \\\"Red pack not found\\\");\\r\\n\\r\\n        address[] memory recipients = pack.recipients;\\r\\n        uint256[] memory amounts = new uint256[](recipients.length);\\r\\n        uint256[] memory claimTimes = new uint256[](recipients.length); // \\u6ce8\\u610f\\uff1a\\u8fd9\\u91cc\\u9700\\u8981\\u5728\\u5b9e\\u9645\\u9886\\u53d6\\u65f6\\u8bb0\\u5f55\\u65f6\\u95f4\\u6233\\r\\n\\r\\n        for (uint256 i = 0; i < recipients.length; i++) {\\r\\n            amounts[i] = pack.amounts[recipients[i]];\\r\\n            // \\u7531\\u4e8e\\u539f\\u5408\\u7ea6\\u6ca1\\u6709\\u8bb0\\u5f55\\u9886\\u53d6\\u65f6\\u95f4\\uff0c\\u8fd9\\u91cc\\u8fd4\\u56de0\\r\\n            // \\u5728\\u5b9e\\u9645\\u5e94\\u7528\\u4e2d\\u5efa\\u8bae\\u5728\\u9886\\u53d6\\u65f6\\u8bb0\\u5f55\\u65f6\\u95f4\\u6233\\r\\n            claimTimes[i] = 0;\\r\\n        }\\r\\n\\r\\n        return (recipients, amounts, claimTimes);\\r\\n    }\\r\\n\\r\\n    /**\\r\\n     * @dev \\u68c0\\u67e5\\u7528\\u6237\\u662f\\u5426\\u6ee1\\u8db3\\u4efb\\u52a1\\u6761\\u4ef6\\uff08\\u9884\\u89c8\\uff09\\r\\n     */\\r\\n    function checkTaskCondition(bytes32 _packId, address _user) public view returns (bool, string memory) {\\r\\n        RedPack storage pack = redPacks[_packId];\\r\\n        require(pack.creator != address(0), \\\"Red pack not found\\\");\\r\\n        \\r\\n        if (pack.packType != RedPackType.TASK) {\\r\\n            return (true, \\\"No task required\\\");\\r\\n        }\\r\\n        \\r\\n        if (pack.condition.taskType == TaskType.NFT_HOLD) {\\r\\n            IERC721 nft = IERC721(pack.condition.nftAddress);\\r\\n            bool holdsNFT = nft.balanceOf(_user) > 0;\\r\\n            return (holdsNFT, holdsNFT ? \\\"NFT requirement satisfied\\\" : \\\"NFT not held\\\");\\r\\n        }\\r\\n        \\r\\n        // \\u5bf9\\u4e8e\\u5176\\u4ed6\\u4efb\\u52a1\\u7c7b\\u578b\\uff0c\\u524d\\u7aef\\u9700\\u8981\\u5355\\u72ec\\u9a8c\\u8bc1\\r\\n        return (false, \\\"Requires manual verification\\\");\\r\\n    }\\r\\n    \\r\\n    // \\u83b7\\u53d6\\u7ea2\\u5305\\u9886\\u53d6\\u8005\\u5217\\u8868\\r\\n    function getRecipients(bytes32 _packId) external view returns (address[] memory, uint256[] memory) {\\r\\n        RedPack storage pack = redPacks[_packId];\\r\\n        address[] memory recipients = pack.recipients;\\r\\n        uint256[] memory amounts = new uint256[](recipients.length);\\r\\n        \\r\\n        for (uint256 i = 0; i < recipients.length; i++) {\\r\\n            amounts[i] = pack.amounts[recipients[i]];\\r\\n        }\\r\\n        \\r\\n        return (recipients, amounts);\\r\\n    }\\r\\n    \\r\\n    // \\u83b7\\u53d6\\u624b\\u6c14\\u6700\\u4f73\\u8005\\r\\n    function getLuckiestRecipient(bytes32 _packId) external view returns (address, uint256) {\\r\\n        RedPack storage pack = redPacks[_packId];\\r\\n        address[] memory recipients = pack.recipients;\\r\\n        \\r\\n        if (recipients.length == 0) {\\r\\n            return (address(0), 0);\\r\\n        }\\r\\n        \\r\\n        address luckiest = recipients[0];\\r\\n        uint256 maxAmount = pack.amounts[luckiest];\\r\\n        \\r\\n        for (uint256 i = 1; i < recipients.length; i++) {\\r\\n            if (pack.amounts[recipients[i]] > maxAmount) {\\r\\n                luckiest = recipients[i];\\r\\n                maxAmount = pack.amounts[luckiest];\\r\\n            }\\r\\n        }\\r\\n        \\r\\n        return (luckiest, maxAmount);\\r\\n    }\\r\\n    \\r\\n    // \\u4fee\\u6539\\u5e73\\u53f0\\u8bbe\\u7f6e(\\u4ec5owner)\\r\\n    function setPlatformFee(uint256 _fee) external {\\r\\n        require(msg.sender == owner, \\\"Only owner\\\");\\r\\n        platformFee = _fee;\\r\\n    }\\r\\n    \\r\\n    function setMinExpireTime(uint256 _time) external {\\r\\n        require(msg.sender == owner, \\\"Only owner\\\");\\r\\n        minExpireTime = _time;\\r\\n    }\\r\\n}\",\"keccak256\":\"0x2e2cc98d94919816237bedda3c4f278cc38ca8c134d9719c51b8c3f461b67bb2\",\"license\":\"MIT\"}},\"version\":1}",
+  "bytecode": "0x60806040523480156200001157600080fd5b50604051620034c3380380620034c383398101604081905262000034916200005a565b6001600055600380546001600160a01b031916331790556004919091556005556200007f565b600080604083850312156200006e57600080fd5b505080516020909101519092909150565b613434806200008f6000396000f3fe60806040526004361061014b5760003560e01c80638221a6a9116100b6578063ac9edf811161006f578063ac9edf8114610444578063c187614d1461045a578063cc3e049b14610487578063d117f3bc146104a7578063dd0313d2146104c7578063ffcfdec1146104e757600080fd5b80638221a6a9146103595780638a64a6b91461036f5780638a748bc61461038f5780638da5cb5b146103be5780639aac9494146103f6578063a2f1f1661461042457600080fd5b806326232a2e1161010857806326232a2e1461027e578063391145da1461029457806339b728ac146102c15780634154ce3f146102d757806341c61383146103045780638078675c1461031a57600080fd5b806310d3fb5f1461015057806312e8e2c314610190578063136d8883146101b257806316d85033146101fa5780631dfde9121461021a5780631f26c3ca14610250575b600080fd5b34801561015c57600080fd5b5061017d61016b366004612991565b60026020526000908152604090205481565b6040519081526020015b60405180910390f35b34801561019c57600080fd5b506101b06101ab366004612991565b6104fa565b005b3480156101be57600080fd5b506101c761054b565b60405161018791908151815260208083015190820152604080830151908201526060918201519181019190915260800190565b34801561020657600080fd5b506101b0610215366004612a86565b610623565b34801561022657600080fd5b5061023a610235366004612991565b610bd7565b6040516101879a99989796959493929190612bea565b34801561025c57600080fd5b5061027061026b366004612c79565b610db0565b604051610187929190612ca5565b34801561028a57600080fd5b5061017d60045481565b3480156102a057600080fd5b506102b46102af366004612991565b610f8e565b6040516101879190612cc0565b3480156102cd57600080fd5b5061017d60095481565b3480156102e357600080fd5b506102f76102f2366004612da1565b611203565b6040516101879190612dbc565b34801561031057600080fd5b5061017d600a5481565b34801561032657600080fd5b5061033a610335366004612991565b611384565b604080516001600160a01b039093168352602083019190915201610187565b34801561036557600080fd5b5061017d60055481565b34801561037b57600080fd5b506102f761038a366004612da1565b611504565b34801561039b57600080fd5b506103af6103aa366004612991565b611689565b60405161018793929190612e74565b3480156103ca57600080fd5b506003546103de906001600160a01b031681565b6040516001600160a01b039091168152602001610187565b34801561040257600080fd5b50610416610411366004612991565b611862565b604051610187929190612ead565b34801561043057600080fd5b506101b061043f366004612991565b6119ad565b34801561045057600080fd5b5061017d60085481565b34801561046657600080fd5b5061047a610475366004612c79565b6119f9565b6040516101879190612edb565b34801561049357600080fd5b506101b06104a2366004612991565b611b81565b3480156104b357600080fd5b5061017d6104c2366004612991565b611d8c565b3480156104d357600080fd5b506102f76104e2366004612da1565b611dad565b61017d6104f5366004612f18565b611f7e565b6003546001600160a01b031633146105465760405162461bcd60e51b815260206004820152600a60248201526927b7363c9037bbb732b960b11b60448201526064015b60405180910390fd5b600455565b6105766040518060800160405280600081526020016000815260200160008152602001600081525090565b6000805b6007548110156105f5576000600660006007848154811061059d5761059d613016565b906000526020600020015481526020019081526020016000209050600081600501541180156105cf5750806007015442105b156105e257826105de81613042565b9350505b50806105ed81613042565b91505061057a565b50604051806080016040528060085481526020018281526020016009548152602001600a5481525091505090565b61062b61254f565b600083815260066020526040902080546001600160a01b03166106605760405162461bcd60e51b815260040161053d9061305b565b806007015442106106a65760405162461bcd60e51b815260206004820152601060248201526f149959081c1858dac8195e1c1a5c995960821b604482015260640161053d565b336000908152600c8201602052604090205460ff16156106fa5760405162461bcd60e51b815260206004820152600f60248201526e105b1c9958591e4818db185a5b5959608a1b604482015260640161053d565b60008160050154116107425760405162461bcd60e51b81526020600482015260116024820152704e6f206d6f726520726564207061636b7360781b604482015260640161053d565b60028154600160a01b900460ff16600281111561076157610761612b07565b036109a0576003600882015460ff16600381111561078157610781612b07565b036108185760405161079a90600a830190602001613134565b60405160208183030381529060405280519060200120836040516020016107c19190613140565b60405160208183030381529060405280519060200120146108135760405162461bcd60e51b815260206004820152600c60248201526b2bb937b7339030b739bbb2b960a11b604482015260640161053d565b6109a0565b6002600882015460ff16600381111561083357610833612b07565b036108ed57600b8101546040516370a0823160e01b81523360048201526001600160a01b039091169060009082906370a0823190602401602060405180830381865afa158015610887573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906108ab919061315c565b116108e75760405162461bcd60e51b815260206004820152600c60248201526b139195081b9bdd081a195b1960a21b604482015260640161053d565b506109a0565b6001600882015460ff16600381111561090857610908612b07565b036109a0576040516000906109269033906009850190602001613175565b60408051601f1981840301815291905280516020909101209050600061094c82856125a8565b90506001600160a01b038116331461099d5760405162461bcd60e51b815260206004820152601460248201527324b73b30b634b21039b7b1b4b0b610383937b7b360611b604482015260640161053d565b50505b600060018254600160a01b900460ff1660028111156109c1576109c1612b07565b036109e157816004015482600201546109da91906131af565b90506109f8565b6109f58533846003015485600501546125c8565b90505b80826003016000828254610a0c91906131c3565b925050819055506001826005016000828254610a2891906131c3565b9091555050336000818152600c840160209081526040808320805460ff19166001908117909155600d87018352908320859055600e86018054918201815583529082200180546001600160a01b03191690921790915560098054839290610a909084906131d6565b9091555050600a8054906000610aa583613042565b909155505060018201546001600160a01b0316610aef57604051339082156108fc029083906000818181858888f19350505050158015610ae9573d6000803e3d6000fd5b50610b86565b600182015460405163a9059cbb60e01b8152336004820152602481018390526001600160a01b0390911690819063a9059cbb906044016020604051808303816000875af1158015610b44573d6000803e3d6000fd5b505050506040513d601f19601f82011682018060405250810190610b6891906131e9565b610b845760405162461bcd60e51b815260040161053d9061320b565b505b604080518681523360208201529081018290527f1945f165b88e171a7711433f84402864247351992aed4dcef96c7be7b74f9bd59060600160405180910390a15050610bd26001600055565b505050565b600660208190526000918252604091829020805460018201546002830154600380850154600486015460058701549787015460078801548a5160808101909b526008890180546001600160a01b03808b169d60ff600160a01b909c048c169d9a9091169b989a9699959895979496939594909384921690811115610c5d57610c5d612b07565b6003811115610c6e57610c6e612b07565b8152602001600182018054610c8290613087565b80601f0160208091040260200160405190810160405280929190818152602001828054610cae90613087565b8015610cfb5780601f10610cd057610100808354040283529160200191610cfb565b820191906000526020600020905b815481529060010190602001808311610cde57829003601f168201915b50505050508152602001600282018054610d1490613087565b80601f0160208091040260200160405190810160405280929190818152602001828054610d4090613087565b8015610d8d5780601f10610d6257610100808354040283529160200191610d8d565b820191906000526020600020905b815481529060010190602001808311610d7057829003601f168201915b5050509183525050600391909101546001600160a01b031660209091015290508a565b60008281526006602052604081208054606091906001600160a01b0316610de95760405162461bcd60e51b815260040161053d9061305b565b60028154600160a01b900460ff166002811115610e0857610e08612b07565b14610e3f57505060408051808201909152601081526f139bc81d185cdac81c995c5d5a5c995960821b602082015260019150610f87565b6002600882015460ff166003811115610e5a57610e5a612b07565b03610f4c57600b8101546040516370a0823160e01b81526001600160a01b03868116600483015290911690600090819083906370a0823190602401602060405180830381865afa158015610eb2573d6000803e3d6000fd5b505050506040513d601f19601f82011682018060405250810190610ed6919061315c565b1190508081610f09576040518060400160405280600c81526020016b139195081b9bdd081a195b1960a21b815250610f40565b6040518060400160405280601981526020017f4e465420726571756972656d656e7420736174697366696564000000000000008152505b94509450505050610f87565b505060408051808201909152601c81527f5265717569726573206d616e75616c20766572696669636174696f6e000000006020820152600091505b9250929050565b610f966128f7565b600082815260066020526040902080546001600160a01b0316610fcb5760405162461bcd60e51b815260040161053d9061305b565b604080516101a08101825284815282546001600160a01b03811660208301529091820190600160a01b900460ff16600281111561100a5761100a612b07565b815260018301546001600160a01b03166020820152600283015460408083019190915260038085015460608401526004850154608080850191909152600586015460a0850152600686015460c0850152600786015460e08501528251908101909252600885018054610100909401939091839160ff169081111561109057611090612b07565b60038111156110a1576110a1612b07565b81526020016001820180546110b590613087565b80601f01602080910402602001604051908101604052809291908181526020018280546110e190613087565b801561112e5780601f106111035761010080835404028352916020019161112e565b820191906000526020600020905b81548152906001019060200180831161111157829003601f168201915b5050505050815260200160028201805461114790613087565b80601f016020809104026020016040519081016040528092919081815260200182805461117390613087565b80156111c05780601f10611195576101008083540402835291602001916111c0565b820191906000526020600020905b8154815290600101906020018083116111a357829003601f168201915b5050509183525050600391909101546001600160a01b03166020918201529082526007840154421015908201526005909201541560409092019190915292915050565b60606000805b60075481101561127e57836001600160a01b0316600660006007848154811061123457611234613016565b600091825260208083209091015483528201929092526040019020546001600160a01b03160361126c578161126881613042565b9250505b8061127681613042565b915050611209565b5060008167ffffffffffffffff81111561129a5761129a6129aa565b6040519080825280602002602001820160405280156112c3578160200160208202803683370190505b5090506000805b60075481101561137a57856001600160a01b031660066000600784815481106112f5576112f5613016565b600091825260208083209091015483528201929092526040019020546001600160a01b031603611368576007818154811061133257611332613016565b906000526020600020015483838151811061134f5761134f613016565b60209081029190910101528161136481613042565b9250505b8061137281613042565b9150506112ca565b5090949350505050565b6000818152600660209081526040808320600e81018054835181860281018601909452808452859492938593909291908301828280156113ed57602002820191906000526020600020905b81546001600160a01b031681526001909101906020018083116113cf575b50505050509050805160000361140a575060009485945092505050565b60008160008151811061141f5761141f613016565b6020908102919091018101516001600160a01b0381166000908152600d860190925260409091205490915060015b83518110156114f7578185600d01600086848151811061146f5761146f613016565b60200260200101516001600160a01b03166001600160a01b031681526020019081526020016000205411156114e5578381815181106114b0576114b0613016565b6020026020010151925084600d016000846001600160a01b03166001600160a01b031681526020019081526020016000205491505b806114ef81613042565b91505061144d565b5090969095509350505050565b60606000805b60075481101561158657600660006007838154811061152b5761152b613016565b6000918252602080832090910154835282810193909352604091820181206001600160a01b0388168252600c0190925290205460ff1615611574578161157081613042565b9250505b8061157e81613042565b91505061150a565b5060008167ffffffffffffffff8111156115a2576115a26129aa565b6040519080825280602002602001820160405280156115cb578160200160208202803683370190505b5090506000805b60075481101561137a5760066000600783815481106115f3576115f3613016565b6000918252602080832090910154835282810193909352604091820181206001600160a01b038a168252600c0190925290205460ff1615611677576007818154811061164157611641613016565b906000526020600020015483838151811061165e5761165e613016565b60209081029190910101528161167381613042565b9250505b8061168181613042565b9150506115d2565b6000818152600660205260409020805460609182918291906001600160a01b03166116c65760405162461bcd60e51b815260040161053d9061305b565b600081600e0180548060200260200160405190810160405280929190818152602001828054801561172057602002820191906000526020600020905b81546001600160a01b03168152600190910190602001808311611702575b505050505090506000815167ffffffffffffffff811115611743576117436129aa565b60405190808252806020026020018201604052801561176c578160200160208202803683370190505b5090506000825167ffffffffffffffff81111561178b5761178b6129aa565b6040519080825280602002602001820160405280156117b4578160200160208202803683370190505b50905060005b83518110156118535784600d0160008583815181106117db576117db613016565b60200260200101516001600160a01b03166001600160a01b031681526020019081526020016000205483828151811061181657611816613016565b602002602001018181525050600082828151811061183657611836613016565b60209081029190910101528061184b81613042565b9150506117ba565b50919790965090945092505050565b6060806000600660008581526020019081526020016000209050600081600e018054806020026020016040519081016040528092919081815260200182805480156118d657602002820191906000526020600020905b81546001600160a01b031681526001909101906020018083116118b8575b505050505090506000815167ffffffffffffffff8111156118f9576118f96129aa565b604051908082528060200260200182016040528015611922578160200160208202803683370190505b50905060005b82518110156119a15783600d01600084838151811061194957611949613016565b60200260200101516001600160a01b03166001600160a01b031681526020019081526020016000205482828151811061198457611984613016565b60209081029190910101528061199981613042565b915050611928565b50909590945092505050565b6003546001600160a01b031633146119f45760405162461bcd60e51b815260206004820152600a60248201526927b7363c9037bbb732b960b11b604482015260640161053d565b600555565b6040805160808101825260008082526020820181905291810191909152606080820152600083815260066020526040902080546001600160a01b0316611a515760405162461bcd60e51b815260040161053d9061305b565b6001600160a01b0383166000908152600c82016020908152604080832054600d850190925282205460ff9091169182158015611a91575060008460050154115b8015611aa05750836007015442105b905060608315611ace575060408051808201909152600781526610d3105253515160ca1b6020820152611b51565b84600701544210611afd57506040805180820190915260078152661156141254915160ca1b6020820152611b51565b8460050154600003611b2f575060408051808201909152600981526810d3d354131155115160ba1b6020820152611b51565b50604080518082019091526009815268415641494c41424c4560b81b60208201525b60408051608081018252941515855260208501939093529015159183019190915260608201529150505b92915050565b611b8961254f565b600081815260066020526040902080546001600160a01b0316611bbe5760405162461bcd60e51b815260040161053d9061305b565b8060070154421015611c045760405162461bcd60e51b815260206004820152600f60248201526e139bdd08195e1c1a5c9959081e595d608a1b604482015260640161053d565b6000816003015411611c4e5760405162461bcd60e51b8152602060048201526013602482015272139bc81c995b585a5b9a5b99c8185b5bdd5b9d606a1b604482015260640161053d565b600381018054600090915560018201546001600160a01b0316611caa5781546040516001600160a01b039091169082156108fc029083906000818181858888f19350505050158015611ca4573d6000803e3d6000fd5b50611d44565b6001820154825460405163a9059cbb60e01b81526001600160a01b03918216600482015260248101849052911690819063a9059cbb906044016020604051808303816000875af1158015611d02573d6000803e3d6000fd5b505050506040513d601f19601f82011682018060405250810190611d2691906131e9565b611d425760405162461bcd60e51b815260040161053d9061320b565b505b60408051848152602081018390527f0c699a8fd824337ce390126d1bb5a3b04c4bad17b09f4d8f9e196fbc2126b361910160405180910390a15050611d896001600055565b50565b60078181548110611d9c57600080fd5b600091825260209091200154905081565b60606000805b600754811015611e555760006006600060078481548110611dd657611dd6613016565b6000918252602080832090910154835282810193909352604091820181206001600160a01b0389168252600c8101909352205490915060ff16158015611e20575060008160050154115b8015611e2f5750806007015442105b15611e425782611e3e81613042565b9350505b5080611e4d81613042565b915050611db3565b5060008167ffffffffffffffff811115611e7157611e716129aa565b604051908082528060200260200182016040528015611e9a578160200160208202803683370190505b5090506000805b60075481101561137a5760006006600060078481548110611ec457611ec4613016565b6000918252602080832090910154835282810193909352604091820181206001600160a01b038b168252600c8101909352205490915060ff16158015611f0e575060008160050154115b8015611f1d5750806007015442105b15611f6b5760078281548110611f3557611f35613016565b9060005260206000200154848481518110611f5257611f52613016565b602090810291909101015282611f6781613042565b9350505b5080611f7681613042565b915050611ea1565b6000611f8861254f565b60008511611fd85760405162461bcd60e51b815260206004820152601760248201527f416d6f756e74206d75737420626520706f736974697665000000000000000000604482015260640161053d565b600084116120215760405162461bcd60e51b8152602060048201526016602482015275436f756e74206d75737420626520706f73697469766560501b604482015260640161053d565b60055461202e90426131d6565b8310156120755760405162461bcd60e51b8152602060048201526015602482015274115e1c1a5c99481d1a5b59481d1bdbc81cda1bdc9d605a1b604482015260640161053d565b600061271060045487612088919061323a565b61209291906131af565b9050856001600160a01b038816612130576120ad82826131d6565b34146120f05760405162461bcd60e51b8152602060048201526012602482015271125b98dbdc9c9958dd08115512081cd95b9d60721b604482015260640161053d565b6003546040516001600160a01b039091169083156108fc029084906000818181858888f1935050505015801561212a573d6000803e3d6000fd5b50612286565b6040516323b872dd60e01b81523360048201523060248201526044810182905288906001600160a01b038216906323b872dd906064016020604051808303816000875af1158015612185573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906121a991906131e9565b6121c55760405162461bcd60e51b815260040161053d9061320b565b6003546040516323b872dd60e01b81523360048201526001600160a01b03918216602482015260448101859052908216906323b872dd906064016020604051808303816000875af115801561221e573d6000803e3d6000fd5b505050506040513d601f19601f8201168201806040525081019061224291906131e9565b6122845760405162461bcd60e51b8152602060048201526013602482015272119959481d1c985b9cd9995c8819985a5b1959606a1b604482015260640161053d565b505b6000334289898860000151600160008154809291906122a490613042565b919050556040516020016122bd96959493929190613251565b6040516020818303038152906040528051906020012090506001436122e291906131c3565b6001546040805192406020840152429083015260608201839052608082015260a00160408051808303601f1901815291815281516020928301206000848152600280855283822092909255600690935291208054336001600160a01b031982168117835591928d9284926001600160a81b03191660ff60a01b199091161790600160a01b90849081111561237857612378612b07565b02179055506001810180546001600160a01b0319166001600160a01b038c1617905560028082018a9055600382018a90556004820189905560058201899055426006830155600782018890558b60028111156123d6576123d6612b07565b036124b0576000865160038111156123f0576123f0612b07565b036124325760405162461bcd60e51b815260206004820152601260248201527115185cdac81d1e5c19481c995c5d5a5c995960721b604482015260640161053d565b8551600882018054889290829060ff1916600183600381111561245757612457612b07565b02179055506020820151600182019061247090826132f4565b506040820151600282019061248590826132f4565b5060609190910151600390910180546001600160a01b0319166001600160a01b039092169190911790555b6007805460018101825560009182527fa66cc928b5edb82af9bd49922954155ab7b0942694bea4ce44661d9a8736c6880183905560088054916124f283613042565b91905055507ff5a8d5341dabb0532496d792f1c5a986d85a93a88be1720afb4d15014645e8ce82338d8c8c60405161252e9594939291906133b4565b60405180910390a150925050506125456001600055565b9695505050505050565b6002600054036125a15760405162461bcd60e51b815260206004820152601f60248201527f5265656e7472616e637947756172643a207265656e7472616e742063616c6c00604482015260640161053d565b6002600055565b6000806000806125b8868661271e565b92509250925061137a828261276b565b6000848152600260205260408120546125e26001436131c3565b6040805160208101939093529040908201524260608083019190915285901b6bffffffffffffffffffffffff191660808201526094810183905260b40160408051808303601f1901815282825280516020918201206000898152600283528381208290559184015290820185905260608201849052906080016040516020818303038152906040528051906020012060001c9050826001036126875783915050612716565b60008361269586600261323a565b61269f91906131af565b905060016000816126b081856131c3565b6126bb9060016131d6565b6126c590866133ea565b6126cf91906131d6565b90506126dc6001876131c3565b6126e690886131c3565b811115612705576126f86001876131c3565b61270290886131c3565b90505b818110156127105750805b93505050505b949350505050565b600080600083516041036127585760208401516040850151606086015160001a61274a88828585612828565b955095509550505050612764565b50508151600091506002905b9250925092565b600082600381111561277f5761277f612b07565b03612788575050565b600182600381111561279c5761279c612b07565b036127ba5760405163f645eedf60e01b815260040160405180910390fd5b60028260038111156127ce576127ce612b07565b036127ef5760405163fce698f760e01b81526004810182905260240161053d565b600382600381111561280357612803612b07565b03612824576040516335e2f38360e21b81526004810182905260240161053d565b5050565b600080807f7fffffffffffffffffffffffffffffff5d576e7357a4501ddfe92f46681b20a084111561286357506000915060039050826128ed565b604080516000808252602082018084528a905260ff891692820192909252606081018790526080810186905260019060a0016020604051602081039080840390855afa1580156128b7573d6000803e3d6000fd5b5050604051601f1901519150506001600160a01b0381166128e3575060009250600191508290506128ed565b9250600091508190505b9450945094915050565b604080516101a0810182526000808252602082018190529091820190815260200160006001600160a01b0316815260200160008152602001600081526020016000815260200160008152602001600081526020016000815260200161297d6040805160808101909152806000815260606020820181905260408201819052600091015290565b815260006020820181905260409091015290565b6000602082840312156129a357600080fd5b5035919050565b634e487b7160e01b600052604160045260246000fd5b6040516080810167ffffffffffffffff811182821017156129e3576129e36129aa565b60405290565b600067ffffffffffffffff80841115612a0457612a046129aa565b604051601f8501601f19908116603f01168101908282118183101715612a2c57612a2c6129aa565b81604052809350858152868686011115612a4557600080fd5b858560208301376000602087830101525050509392505050565b600082601f830112612a7057600080fd5b612a7f838335602085016129e9565b9392505050565b600080600060608486031215612a9b57600080fd5b83359250602084013567ffffffffffffffff80821115612aba57600080fd5b612ac687838801612a5f565b93506040860135915080821115612adc57600080fd5b508401601f81018613612aee57600080fd5b612afd868235602084016129e9565b9150509250925092565b634e487b7160e01b600052602160045260246000fd5b60038110612b2d57612b2d612b07565b9052565b60005b83811015612b4c578181015183820152602001612b34565b50506000910152565b60008151808452612b6d816020860160208601612b31565b601f01601f19169290920160200192915050565b6000815160048110612b9557612b95612b07565b80845250602082015160806020850152612bb26080850182612b55565b905060408301518482036040860152612bcb8282612b55565b6060948501516001600160a01b03169590940194909452509092915050565b6001600160a01b038b8116825260009061014090612c0b602085018e612b1d565b808c166040850152508960608401528860808401528760a08401528660c08401528560e08401528461010084015280610120840152612c4c81840185612b81565b9d9c50505050505050505050505050565b80356001600160a01b0381168114612c7457600080fd5b919050565b60008060408385031215612c8c57600080fd5b82359150612c9c60208401612c5d565b90509250929050565b82151581526040602082015260006127166040830184612b55565b602081528151602082015260006020830151612ce760408401826001600160a01b03169052565b506040830151612cfa6060840182612b1d565b5060608301516001600160a01b038116608084015250608083015160a083015260a083015160c083015260c083015160e083015260e08301516101008181850152808501519150506101208181850152808501519150506101408181850152808501519150506101a06101608181860152612d796101c0860184612b81565b90860151909250610180612d908682018315159052565b86015180151583870152905061137a565b600060208284031215612db357600080fd5b612a7f82612c5d565b6020808252825182820181905260009190848201906040850190845b81811015612df457835183529284019291840191600101612dd8565b50909695505050505050565b600081518084526020808501945080840160005b83811015612e395781516001600160a01b031687529582019590820190600101612e14565b509495945050505050565b600081518084526020808501945080840160005b83811015612e3957815187529582019590820190600101612e58565b606081526000612e876060830186612e00565b8281036020840152612e998186612e44565b905082810360408401526125458185612e44565b604081526000612ec06040830185612e00565b8281036020840152612ed28185612e44565b95945050505050565b60208152815115156020820152602082015160408201526040820151151560608201526000606083015160808084015261271660a0840182612b55565b60008060008060008060c08789031215612f3157600080fd5b863560038110612f4057600080fd5b9550612f4e60208801612c5d565b945060408701359350606087013592506080870135915060a087013567ffffffffffffffff80821115612f8057600080fd5b908801906080828b031215612f9457600080fd5b612f9c6129c0565b823560048110612fab57600080fd5b8152602083013582811115612fbf57600080fd5b612fcb8c828601612a5f565b602083015250604083013582811115612fe357600080fd5b612fef8c828601612a5f565b60408301525061300160608401612c5d565b60608201528093505050509295509295509295565b634e487b7160e01b600052603260045260246000fd5b634e487b7160e01b600052601160045260246000fd5b6000600182016130545761305461302c565b5060010190565b602080825260129082015271149959081c1858dac81b9bdd08199bdd5b9960721b604082015260600190565b600181811c9082168061309b57607f821691505b6020821081036130bb57634e487b7160e01b600052602260045260246000fd5b50919050565b600081546130ce81613087565b600182811680156130e657600181146130fb5761312a565b60ff198416875282151583028701945061312a565b8560005260208060002060005b858110156131215781548a820152908401908201613108565b50505082870194505b5050505092915050565b6000612a7f82846130c1565b60008251613152818460208701612b31565b9190910192915050565b60006020828403121561316e57600080fd5b5051919050565b6bffffffffffffffffffffffff198360601b168152600061271660148301846130c1565b634e487b7160e01b600052601260045260246000fd5b6000826131be576131be613199565b500490565b81810381811115611b7b57611b7b61302c565b80820180821115611b7b57611b7b61302c565b6000602082840312156131fb57600080fd5b81518015158114612a7f57600080fd5b602080825260159082015274151bdad95b881d1c985b9cd9995c8819985a5b1959605a1b604082015260600190565b8082028115828204841417611b7b57611b7b61302c565b6bffffffffffffffffffffffff198760601b16815285601482015284603482015283605482015260006004841061328a5761328a612b07565b5060f89290921b60748301526075820152609501949350505050565b601f821115610bd257600081815260208120601f850160051c810160208610156132cd5750805b601f850160051c820191505b818110156132ec578281556001016132d9565b505050505050565b815167ffffffffffffffff81111561330e5761330e6129aa565b6133228161331c8454613087565b846132a6565b602080601f831160018114613357576000841561333f5750858301515b600019600386901b1c1916600185901b1785556132ec565b600085815260208120601f198616915b8281101561338657888601518255948401946001909101908401613367565b50858210156133a45787850151600019600388901b60f8161c191681555b5050505050600190811b01905550565b8581526001600160a01b038516602082015260a081016133d76040830186612b1d565b6060820193909352608001529392505050565b6000826133f9576133f9613199565b50069056fea264697066735822122087fc98d24f34b351680e751ba1329e42d4295ce24e7f887e2f1860a5715b0a4c64736f6c63430008140033",
+  "deployedBytecode": "0x60806040526004361061014b5760003560e01c80638221a6a9116100b6578063ac9edf811161006f578063ac9edf8114610444578063c187614d1461045a578063cc3e049b14610487578063d117f3bc146104a7578063dd0313d2146104c7578063ffcfdec1146104e757600080fd5b80638221a6a9146103595780638a64a6b91461036f5780638a748bc61461038f5780638da5cb5b146103be5780639aac9494146103f6578063a2f1f1661461042457600080fd5b806326232a2e1161010857806326232a2e1461027e578063391145da1461029457806339b728ac146102c15780634154ce3f146102d757806341c61383146103045780638078675c1461031a57600080fd5b806310d3fb5f1461015057806312e8e2c314610190578063136d8883146101b257806316d85033146101fa5780631dfde9121461021a5780631f26c3ca14610250575b600080fd5b34801561015c57600080fd5b5061017d61016b366004612991565b60026020526000908152604090205481565b6040519081526020015b60405180910390f35b34801561019c57600080fd5b506101b06101ab366004612991565b6104fa565b005b3480156101be57600080fd5b506101c761054b565b60405161018791908151815260208083015190820152604080830151908201526060918201519181019190915260800190565b34801561020657600080fd5b506101b0610215366004612a86565b610623565b34801561022657600080fd5b5061023a610235366004612991565b610bd7565b6040516101879a99989796959493929190612bea565b34801561025c57600080fd5b5061027061026b366004612c79565b610db0565b604051610187929190612ca5565b34801561028a57600080fd5b5061017d60045481565b3480156102a057600080fd5b506102b46102af366004612991565b610f8e565b6040516101879190612cc0565b3480156102cd57600080fd5b5061017d60095481565b3480156102e357600080fd5b506102f76102f2366004612da1565b611203565b6040516101879190612dbc565b34801561031057600080fd5b5061017d600a5481565b34801561032657600080fd5b5061033a610335366004612991565b611384565b604080516001600160a01b039093168352602083019190915201610187565b34801561036557600080fd5b5061017d60055481565b34801561037b57600080fd5b506102f761038a366004612da1565b611504565b34801561039b57600080fd5b506103af6103aa366004612991565b611689565b60405161018793929190612e74565b3480156103ca57600080fd5b506003546103de906001600160a01b031681565b6040516001600160a01b039091168152602001610187565b34801561040257600080fd5b50610416610411366004612991565b611862565b604051610187929190612ead565b34801561043057600080fd5b506101b061043f366004612991565b6119ad565b34801561045057600080fd5b5061017d60085481565b34801561046657600080fd5b5061047a610475366004612c79565b6119f9565b6040516101879190612edb565b34801561049357600080fd5b506101b06104a2366004612991565b611b81565b3480156104b357600080fd5b5061017d6104c2366004612991565b611d8c565b3480156104d357600080fd5b506102f76104e2366004612da1565b611dad565b61017d6104f5366004612f18565b611f7e565b6003546001600160a01b031633146105465760405162461bcd60e51b815260206004820152600a60248201526927b7363c9037bbb732b960b11b60448201526064015b60405180910390fd5b600455565b6105766040518060800160405280600081526020016000815260200160008152602001600081525090565b6000805b6007548110156105f5576000600660006007848154811061059d5761059d613016565b906000526020600020015481526020019081526020016000209050600081600501541180156105cf5750806007015442105b156105e257826105de81613042565b9350505b50806105ed81613042565b91505061057a565b50604051806080016040528060085481526020018281526020016009548152602001600a5481525091505090565b61062b61254f565b600083815260066020526040902080546001600160a01b03166106605760405162461bcd60e51b815260040161053d9061305b565b806007015442106106a65760405162461bcd60e51b815260206004820152601060248201526f149959081c1858dac8195e1c1a5c995960821b604482015260640161053d565b336000908152600c8201602052604090205460ff16156106fa5760405162461bcd60e51b815260206004820152600f60248201526e105b1c9958591e4818db185a5b5959608a1b604482015260640161053d565b60008160050154116107425760405162461bcd60e51b81526020600482015260116024820152704e6f206d6f726520726564207061636b7360781b604482015260640161053d565b60028154600160a01b900460ff16600281111561076157610761612b07565b036109a0576003600882015460ff16600381111561078157610781612b07565b036108185760405161079a90600a830190602001613134565b60405160208183030381529060405280519060200120836040516020016107c19190613140565b60405160208183030381529060405280519060200120146108135760405162461bcd60e51b815260206004820152600c60248201526b2bb937b7339030b739bbb2b960a11b604482015260640161053d565b6109a0565b6002600882015460ff16600381111561083357610833612b07565b036108ed57600b8101546040516370a0823160e01b81523360048201526001600160a01b039091169060009082906370a0823190602401602060405180830381865afa158015610887573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906108ab919061315c565b116108e75760405162461bcd60e51b815260206004820152600c60248201526b139195081b9bdd081a195b1960a21b604482015260640161053d565b506109a0565b6001600882015460ff16600381111561090857610908612b07565b036109a0576040516000906109269033906009850190602001613175565b60408051601f1981840301815291905280516020909101209050600061094c82856125a8565b90506001600160a01b038116331461099d5760405162461bcd60e51b815260206004820152601460248201527324b73b30b634b21039b7b1b4b0b610383937b7b360611b604482015260640161053d565b50505b600060018254600160a01b900460ff1660028111156109c1576109c1612b07565b036109e157816004015482600201546109da91906131af565b90506109f8565b6109f58533846003015485600501546125c8565b90505b80826003016000828254610a0c91906131c3565b925050819055506001826005016000828254610a2891906131c3565b9091555050336000818152600c840160209081526040808320805460ff19166001908117909155600d87018352908320859055600e86018054918201815583529082200180546001600160a01b03191690921790915560098054839290610a909084906131d6565b9091555050600a8054906000610aa583613042565b909155505060018201546001600160a01b0316610aef57604051339082156108fc029083906000818181858888f19350505050158015610ae9573d6000803e3d6000fd5b50610b86565b600182015460405163a9059cbb60e01b8152336004820152602481018390526001600160a01b0390911690819063a9059cbb906044016020604051808303816000875af1158015610b44573d6000803e3d6000fd5b505050506040513d601f19601f82011682018060405250810190610b6891906131e9565b610b845760405162461bcd60e51b815260040161053d9061320b565b505b604080518681523360208201529081018290527f1945f165b88e171a7711433f84402864247351992aed4dcef96c7be7b74f9bd59060600160405180910390a15050610bd26001600055565b505050565b600660208190526000918252604091829020805460018201546002830154600380850154600486015460058701549787015460078801548a5160808101909b526008890180546001600160a01b03808b169d60ff600160a01b909c048c169d9a9091169b989a9699959895979496939594909384921690811115610c5d57610c5d612b07565b6003811115610c6e57610c6e612b07565b8152602001600182018054610c8290613087565b80601f0160208091040260200160405190810160405280929190818152602001828054610cae90613087565b8015610cfb5780601f10610cd057610100808354040283529160200191610cfb565b820191906000526020600020905b815481529060010190602001808311610cde57829003601f168201915b50505050508152602001600282018054610d1490613087565b80601f0160208091040260200160405190810160405280929190818152602001828054610d4090613087565b8015610d8d5780601f10610d6257610100808354040283529160200191610d8d565b820191906000526020600020905b815481529060010190602001808311610d7057829003601f168201915b5050509183525050600391909101546001600160a01b031660209091015290508a565b60008281526006602052604081208054606091906001600160a01b0316610de95760405162461bcd60e51b815260040161053d9061305b565b60028154600160a01b900460ff166002811115610e0857610e08612b07565b14610e3f57505060408051808201909152601081526f139bc81d185cdac81c995c5d5a5c995960821b602082015260019150610f87565b6002600882015460ff166003811115610e5a57610e5a612b07565b03610f4c57600b8101546040516370a0823160e01b81526001600160a01b03868116600483015290911690600090819083906370a0823190602401602060405180830381865afa158015610eb2573d6000803e3d6000fd5b505050506040513d601f19601f82011682018060405250810190610ed6919061315c565b1190508081610f09576040518060400160405280600c81526020016b139195081b9bdd081a195b1960a21b815250610f40565b6040518060400160405280601981526020017f4e465420726571756972656d656e7420736174697366696564000000000000008152505b94509450505050610f87565b505060408051808201909152601c81527f5265717569726573206d616e75616c20766572696669636174696f6e000000006020820152600091505b9250929050565b610f966128f7565b600082815260066020526040902080546001600160a01b0316610fcb5760405162461bcd60e51b815260040161053d9061305b565b604080516101a08101825284815282546001600160a01b03811660208301529091820190600160a01b900460ff16600281111561100a5761100a612b07565b815260018301546001600160a01b03166020820152600283015460408083019190915260038085015460608401526004850154608080850191909152600586015460a0850152600686015460c0850152600786015460e08501528251908101909252600885018054610100909401939091839160ff169081111561109057611090612b07565b60038111156110a1576110a1612b07565b81526020016001820180546110b590613087565b80601f01602080910402602001604051908101604052809291908181526020018280546110e190613087565b801561112e5780601f106111035761010080835404028352916020019161112e565b820191906000526020600020905b81548152906001019060200180831161111157829003601f168201915b5050505050815260200160028201805461114790613087565b80601f016020809104026020016040519081016040528092919081815260200182805461117390613087565b80156111c05780601f10611195576101008083540402835291602001916111c0565b820191906000526020600020905b8154815290600101906020018083116111a357829003601f168201915b5050509183525050600391909101546001600160a01b03166020918201529082526007840154421015908201526005909201541560409092019190915292915050565b60606000805b60075481101561127e57836001600160a01b0316600660006007848154811061123457611234613016565b600091825260208083209091015483528201929092526040019020546001600160a01b03160361126c578161126881613042565b9250505b8061127681613042565b915050611209565b5060008167ffffffffffffffff81111561129a5761129a6129aa565b6040519080825280602002602001820160405280156112c3578160200160208202803683370190505b5090506000805b60075481101561137a57856001600160a01b031660066000600784815481106112f5576112f5613016565b600091825260208083209091015483528201929092526040019020546001600160a01b031603611368576007818154811061133257611332613016565b906000526020600020015483838151811061134f5761134f613016565b60209081029190910101528161136481613042565b9250505b8061137281613042565b9150506112ca565b5090949350505050565b6000818152600660209081526040808320600e81018054835181860281018601909452808452859492938593909291908301828280156113ed57602002820191906000526020600020905b81546001600160a01b031681526001909101906020018083116113cf575b50505050509050805160000361140a575060009485945092505050565b60008160008151811061141f5761141f613016565b6020908102919091018101516001600160a01b0381166000908152600d860190925260409091205490915060015b83518110156114f7578185600d01600086848151811061146f5761146f613016565b60200260200101516001600160a01b03166001600160a01b031681526020019081526020016000205411156114e5578381815181106114b0576114b0613016565b6020026020010151925084600d016000846001600160a01b03166001600160a01b031681526020019081526020016000205491505b806114ef81613042565b91505061144d565b5090969095509350505050565b60606000805b60075481101561158657600660006007838154811061152b5761152b613016565b6000918252602080832090910154835282810193909352604091820181206001600160a01b0388168252600c0190925290205460ff1615611574578161157081613042565b9250505b8061157e81613042565b91505061150a565b5060008167ffffffffffffffff8111156115a2576115a26129aa565b6040519080825280602002602001820160405280156115cb578160200160208202803683370190505b5090506000805b60075481101561137a5760066000600783815481106115f3576115f3613016565b6000918252602080832090910154835282810193909352604091820181206001600160a01b038a168252600c0190925290205460ff1615611677576007818154811061164157611641613016565b906000526020600020015483838151811061165e5761165e613016565b60209081029190910101528161167381613042565b9250505b8061168181613042565b9150506115d2565b6000818152600660205260409020805460609182918291906001600160a01b03166116c65760405162461bcd60e51b815260040161053d9061305b565b600081600e0180548060200260200160405190810160405280929190818152602001828054801561172057602002820191906000526020600020905b81546001600160a01b03168152600190910190602001808311611702575b505050505090506000815167ffffffffffffffff811115611743576117436129aa565b60405190808252806020026020018201604052801561176c578160200160208202803683370190505b5090506000825167ffffffffffffffff81111561178b5761178b6129aa565b6040519080825280602002602001820160405280156117b4578160200160208202803683370190505b50905060005b83518110156118535784600d0160008583815181106117db576117db613016565b60200260200101516001600160a01b03166001600160a01b031681526020019081526020016000205483828151811061181657611816613016565b602002602001018181525050600082828151811061183657611836613016565b60209081029190910101528061184b81613042565b9150506117ba565b50919790965090945092505050565b6060806000600660008581526020019081526020016000209050600081600e018054806020026020016040519081016040528092919081815260200182805480156118d657602002820191906000526020600020905b81546001600160a01b031681526001909101906020018083116118b8575b505050505090506000815167ffffffffffffffff8111156118f9576118f96129aa565b604051908082528060200260200182016040528015611922578160200160208202803683370190505b50905060005b82518110156119a15783600d01600084838151811061194957611949613016565b60200260200101516001600160a01b03166001600160a01b031681526020019081526020016000205482828151811061198457611984613016565b60209081029190910101528061199981613042565b915050611928565b50909590945092505050565b6003546001600160a01b031633146119f45760405162461bcd60e51b815260206004820152600a60248201526927b7363c9037bbb732b960b11b604482015260640161053d565b600555565b6040805160808101825260008082526020820181905291810191909152606080820152600083815260066020526040902080546001600160a01b0316611a515760405162461bcd60e51b815260040161053d9061305b565b6001600160a01b0383166000908152600c82016020908152604080832054600d850190925282205460ff9091169182158015611a91575060008460050154115b8015611aa05750836007015442105b905060608315611ace575060408051808201909152600781526610d3105253515160ca1b6020820152611b51565b84600701544210611afd57506040805180820190915260078152661156141254915160ca1b6020820152611b51565b8460050154600003611b2f575060408051808201909152600981526810d3d354131155115160ba1b6020820152611b51565b50604080518082019091526009815268415641494c41424c4560b81b60208201525b60408051608081018252941515855260208501939093529015159183019190915260608201529150505b92915050565b611b8961254f565b600081815260066020526040902080546001600160a01b0316611bbe5760405162461bcd60e51b815260040161053d9061305b565b8060070154421015611c045760405162461bcd60e51b815260206004820152600f60248201526e139bdd08195e1c1a5c9959081e595d608a1b604482015260640161053d565b6000816003015411611c4e5760405162461bcd60e51b8152602060048201526013602482015272139bc81c995b585a5b9a5b99c8185b5bdd5b9d606a1b604482015260640161053d565b600381018054600090915560018201546001600160a01b0316611caa5781546040516001600160a01b039091169082156108fc029083906000818181858888f19350505050158015611ca4573d6000803e3d6000fd5b50611d44565b6001820154825460405163a9059cbb60e01b81526001600160a01b03918216600482015260248101849052911690819063a9059cbb906044016020604051808303816000875af1158015611d02573d6000803e3d6000fd5b505050506040513d601f19601f82011682018060405250810190611d2691906131e9565b611d425760405162461bcd60e51b815260040161053d9061320b565b505b60408051848152602081018390527f0c699a8fd824337ce390126d1bb5a3b04c4bad17b09f4d8f9e196fbc2126b361910160405180910390a15050611d896001600055565b50565b60078181548110611d9c57600080fd5b600091825260209091200154905081565b60606000805b600754811015611e555760006006600060078481548110611dd657611dd6613016565b6000918252602080832090910154835282810193909352604091820181206001600160a01b0389168252600c8101909352205490915060ff16158015611e20575060008160050154115b8015611e2f5750806007015442105b15611e425782611e3e81613042565b9350505b5080611e4d81613042565b915050611db3565b5060008167ffffffffffffffff811115611e7157611e716129aa565b604051908082528060200260200182016040528015611e9a578160200160208202803683370190505b5090506000805b60075481101561137a5760006006600060078481548110611ec457611ec4613016565b6000918252602080832090910154835282810193909352604091820181206001600160a01b038b168252600c8101909352205490915060ff16158015611f0e575060008160050154115b8015611f1d5750806007015442105b15611f6b5760078281548110611f3557611f35613016565b9060005260206000200154848481518110611f5257611f52613016565b602090810291909101015282611f6781613042565b9350505b5080611f7681613042565b915050611ea1565b6000611f8861254f565b60008511611fd85760405162461bcd60e51b815260206004820152601760248201527f416d6f756e74206d75737420626520706f736974697665000000000000000000604482015260640161053d565b600084116120215760405162461bcd60e51b8152602060048201526016602482015275436f756e74206d75737420626520706f73697469766560501b604482015260640161053d565b60055461202e90426131d6565b8310156120755760405162461bcd60e51b8152602060048201526015602482015274115e1c1a5c99481d1a5b59481d1bdbc81cda1bdc9d605a1b604482015260640161053d565b600061271060045487612088919061323a565b61209291906131af565b9050856001600160a01b038816612130576120ad82826131d6565b34146120f05760405162461bcd60e51b8152602060048201526012602482015271125b98dbdc9c9958dd08115512081cd95b9d60721b604482015260640161053d565b6003546040516001600160a01b039091169083156108fc029084906000818181858888f1935050505015801561212a573d6000803e3d6000fd5b50612286565b6040516323b872dd60e01b81523360048201523060248201526044810182905288906001600160a01b038216906323b872dd906064016020604051808303816000875af1158015612185573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906121a991906131e9565b6121c55760405162461bcd60e51b815260040161053d9061320b565b6003546040516323b872dd60e01b81523360048201526001600160a01b03918216602482015260448101859052908216906323b872dd906064016020604051808303816000875af115801561221e573d6000803e3d6000fd5b505050506040513d601f19601f8201168201806040525081019061224291906131e9565b6122845760405162461bcd60e51b8152602060048201526013602482015272119959481d1c985b9cd9995c8819985a5b1959606a1b604482015260640161053d565b505b6000334289898860000151600160008154809291906122a490613042565b919050556040516020016122bd96959493929190613251565b6040516020818303038152906040528051906020012090506001436122e291906131c3565b6001546040805192406020840152429083015260608201839052608082015260a00160408051808303601f1901815291815281516020928301206000848152600280855283822092909255600690935291208054336001600160a01b031982168117835591928d9284926001600160a81b03191660ff60a01b199091161790600160a01b90849081111561237857612378612b07565b02179055506001810180546001600160a01b0319166001600160a01b038c1617905560028082018a9055600382018a90556004820189905560058201899055426006830155600782018890558b60028111156123d6576123d6612b07565b036124b0576000865160038111156123f0576123f0612b07565b036124325760405162461bcd60e51b815260206004820152601260248201527115185cdac81d1e5c19481c995c5d5a5c995960721b604482015260640161053d565b8551600882018054889290829060ff1916600183600381111561245757612457612b07565b02179055506020820151600182019061247090826132f4565b506040820151600282019061248590826132f4565b5060609190910151600390910180546001600160a01b0319166001600160a01b039092169190911790555b6007805460018101825560009182527fa66cc928b5edb82af9bd49922954155ab7b0942694bea4ce44661d9a8736c6880183905560088054916124f283613042565b91905055507ff5a8d5341dabb0532496d792f1c5a986d85a93a88be1720afb4d15014645e8ce82338d8c8c60405161252e9594939291906133b4565b60405180910390a150925050506125456001600055565b9695505050505050565b6002600054036125a15760405162461bcd60e51b815260206004820152601f60248201527f5265656e7472616e637947756172643a207265656e7472616e742063616c6c00604482015260640161053d565b6002600055565b6000806000806125b8868661271e565b92509250925061137a828261276b565b6000848152600260205260408120546125e26001436131c3565b6040805160208101939093529040908201524260608083019190915285901b6bffffffffffffffffffffffff191660808201526094810183905260b40160408051808303601f1901815282825280516020918201206000898152600283528381208290559184015290820185905260608201849052906080016040516020818303038152906040528051906020012060001c9050826001036126875783915050612716565b60008361269586600261323a565b61269f91906131af565b905060016000816126b081856131c3565b6126bb9060016131d6565b6126c590866133ea565b6126cf91906131d6565b90506126dc6001876131c3565b6126e690886131c3565b811115612705576126f86001876131c3565b61270290886131c3565b90505b818110156127105750805b93505050505b949350505050565b600080600083516041036127585760208401516040850151606086015160001a61274a88828585612828565b955095509550505050612764565b50508151600091506002905b9250925092565b600082600381111561277f5761277f612b07565b03612788575050565b600182600381111561279c5761279c612b07565b036127ba5760405163f645eedf60e01b815260040160405180910390fd5b60028260038111156127ce576127ce612b07565b036127ef5760405163fce698f760e01b81526004810182905260240161053d565b600382600381111561280357612803612b07565b03612824576040516335e2f38360e21b81526004810182905260240161053d565b5050565b600080807f7fffffffffffffffffffffffffffffff5d576e7357a4501ddfe92f46681b20a084111561286357506000915060039050826128ed565b604080516000808252602082018084528a905260ff891692820192909252606081018790526080810186905260019060a0016020604051602081039080840390855afa1580156128b7573d6000803e3d6000fd5b5050604051601f1901519150506001600160a01b0381166128e3575060009250600191508290506128ed565b9250600091508190505b9450945094915050565b604080516101a0810182526000808252602082018190529091820190815260200160006001600160a01b0316815260200160008152602001600081526020016000815260200160008152602001600081526020016000815260200161297d6040805160808101909152806000815260606020820181905260408201819052600091015290565b815260006020820181905260409091015290565b6000602082840312156129a357600080fd5b5035919050565b634e487b7160e01b600052604160045260246000fd5b6040516080810167ffffffffffffffff811182821017156129e3576129e36129aa565b60405290565b600067ffffffffffffffff80841115612a0457612a046129aa565b604051601f8501601f19908116603f01168101908282118183101715612a2c57612a2c6129aa565b81604052809350858152868686011115612a4557600080fd5b858560208301376000602087830101525050509392505050565b600082601f830112612a7057600080fd5b612a7f838335602085016129e9565b9392505050565b600080600060608486031215612a9b57600080fd5b83359250602084013567ffffffffffffffff80821115612aba57600080fd5b612ac687838801612a5f565b93506040860135915080821115612adc57600080fd5b508401601f81018613612aee57600080fd5b612afd868235602084016129e9565b9150509250925092565b634e487b7160e01b600052602160045260246000fd5b60038110612b2d57612b2d612b07565b9052565b60005b83811015612b4c578181015183820152602001612b34565b50506000910152565b60008151808452612b6d816020860160208601612b31565b601f01601f19169290920160200192915050565b6000815160048110612b9557612b95612b07565b80845250602082015160806020850152612bb26080850182612b55565b905060408301518482036040860152612bcb8282612b55565b6060948501516001600160a01b03169590940194909452509092915050565b6001600160a01b038b8116825260009061014090612c0b602085018e612b1d565b808c166040850152508960608401528860808401528760a08401528660c08401528560e08401528461010084015280610120840152612c4c81840185612b81565b9d9c50505050505050505050505050565b80356001600160a01b0381168114612c7457600080fd5b919050565b60008060408385031215612c8c57600080fd5b82359150612c9c60208401612c5d565b90509250929050565b82151581526040602082015260006127166040830184612b55565b602081528151602082015260006020830151612ce760408401826001600160a01b03169052565b506040830151612cfa6060840182612b1d565b5060608301516001600160a01b038116608084015250608083015160a083015260a083015160c083015260c083015160e083015260e08301516101008181850152808501519150506101208181850152808501519150506101408181850152808501519150506101a06101608181860152612d796101c0860184612b81565b90860151909250610180612d908682018315159052565b86015180151583870152905061137a565b600060208284031215612db357600080fd5b612a7f82612c5d565b6020808252825182820181905260009190848201906040850190845b81811015612df457835183529284019291840191600101612dd8565b50909695505050505050565b600081518084526020808501945080840160005b83811015612e395781516001600160a01b031687529582019590820190600101612e14565b509495945050505050565b600081518084526020808501945080840160005b83811015612e3957815187529582019590820190600101612e58565b606081526000612e876060830186612e00565b8281036020840152612e998186612e44565b905082810360408401526125458185612e44565b604081526000612ec06040830185612e00565b8281036020840152612ed28185612e44565b95945050505050565b60208152815115156020820152602082015160408201526040820151151560608201526000606083015160808084015261271660a0840182612b55565b60008060008060008060c08789031215612f3157600080fd5b863560038110612f4057600080fd5b9550612f4e60208801612c5d565b945060408701359350606087013592506080870135915060a087013567ffffffffffffffff80821115612f8057600080fd5b908801906080828b031215612f9457600080fd5b612f9c6129c0565b823560048110612fab57600080fd5b8152602083013582811115612fbf57600080fd5b612fcb8c828601612a5f565b602083015250604083013582811115612fe357600080fd5b612fef8c828601612a5f565b60408301525061300160608401612c5d565b60608201528093505050509295509295509295565b634e487b7160e01b600052603260045260246000fd5b634e487b7160e01b600052601160045260246000fd5b6000600182016130545761305461302c565b5060010190565b602080825260129082015271149959081c1858dac81b9bdd08199bdd5b9960721b604082015260600190565b600181811c9082168061309b57607f821691505b6020821081036130bb57634e487b7160e01b600052602260045260246000fd5b50919050565b600081546130ce81613087565b600182811680156130e657600181146130fb5761312a565b60ff198416875282151583028701945061312a565b8560005260208060002060005b858110156131215781548a820152908401908201613108565b50505082870194505b5050505092915050565b6000612a7f82846130c1565b60008251613152818460208701612b31565b9190910192915050565b60006020828403121561316e57600080fd5b5051919050565b6bffffffffffffffffffffffff198360601b168152600061271660148301846130c1565b634e487b7160e01b600052601260045260246000fd5b6000826131be576131be613199565b500490565b81810381811115611b7b57611b7b61302c565b80820180821115611b7b57611b7b61302c565b6000602082840312156131fb57600080fd5b81518015158114612a7f57600080fd5b602080825260159082015274151bdad95b881d1c985b9cd9995c8819985a5b1959605a1b604082015260600190565b8082028115828204841417611b7b57611b7b61302c565b6bffffffffffffffffffffffff198760601b16815285601482015284603482015283605482015260006004841061328a5761328a612b07565b5060f89290921b60748301526075820152609501949350505050565b601f821115610bd257600081815260208120601f850160051c810160208610156132cd5750805b601f850160051c820191505b818110156132ec578281556001016132d9565b505050505050565b815167ffffffffffffffff81111561330e5761330e6129aa565b6133228161331c8454613087565b846132a6565b602080601f831160018114613357576000841561333f5750858301515b600019600386901b1c1916600185901b1785556132ec565b600085815260208120601f198616915b8281101561338657888601518255948401946001909101908401613367565b50858210156133a45787850151600019600388901b60f8161c191681555b5050505050600190811b01905550565b8581526001600160a01b038516602082015260a081016133d76040830186612b1d565b6060820193909352608001529392505050565b6000826133f9576133f9613199565b50069056fea264697066735822122087fc98d24f34b351680e751ba1329e42d4295ce24e7f887e2f1860a5715b0a4c64736f6c63430008140033",
+  "devdoc": {
+    "errors": {
+      "ECDSAInvalidSignature()": [
+        {
+          "details": "The signature derives the `address(0)`."
+        }
+      ],
+      "ECDSAInvalidSignatureLength(uint256)": [
+        {
+          "details": "The signature has an invalid length."
+        }
+      ],
+      "ECDSAInvalidSignatureS(bytes32)": [
+        {
+          "details": "The signature has an S value that is in the upper half order."
+        }
+      ]
+    },
+    "kind": "dev",
+    "methods": {
+      "checkTaskCondition(bytes32,address)": {
+        "details": "检查用户是否满足任务条件（预览）"
+      },
+      "getAvailableRedPacks(address)": {
+        "details": "获取可领取的红包列表"
+      },
+      "getPlatformStats()": {
+        "details": "获取平台整体统计"
+      },
+      "getRedPackBasicInfo(bytes32)": {
+        "details": "获取红包基本信息"
+      },
+      "getRedPackClaimDetails(bytes32)": {
+        "details": "获取红包的详细领取记录"
+      },
+      "getUserClaimInfo(bytes32,address)": {
+        "details": "获取用户在当前红包的领取信息"
+      },
+      "getUserClaimedRedPacks(address)": {
+        "details": "获取用户领取过的红包列表"
+      },
+      "getUserCreatedRedPacks(address)": {
+        "details": "获取用户创建的红包列表"
+      }
+    },
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {},
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 10,
+        "contract": "contracts/CryptoRedPacks.sol:CryptoRedPacks",
+        "label": "_status",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 632,
+        "contract": "contracts/CryptoRedPacks.sol:CryptoRedPacks",
+        "label": "randomNonce",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 636,
+        "contract": "contracts/CryptoRedPacks.sol:CryptoRedPacks",
+        "label": "redPackSeeds",
+        "offset": 0,
+        "slot": "2",
+        "type": "t_mapping(t_bytes32,t_uint256)"
+      },
+      {
+        "astId": 738,
+        "contract": "contracts/CryptoRedPacks.sol:CryptoRedPacks",
+        "label": "owner",
+        "offset": 0,
+        "slot": "3",
+        "type": "t_address"
+      },
+      {
+        "astId": 740,
+        "contract": "contracts/CryptoRedPacks.sol:CryptoRedPacks",
+        "label": "platformFee",
+        "offset": 0,
+        "slot": "4",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 742,
+        "contract": "contracts/CryptoRedPacks.sol:CryptoRedPacks",
+        "label": "minExpireTime",
+        "offset": 0,
+        "slot": "5",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 747,
+        "contract": "contracts/CryptoRedPacks.sol:CryptoRedPacks",
+        "label": "redPacks",
+        "offset": 0,
+        "slot": "6",
+        "type": "t_mapping(t_bytes32,t_struct(RedPack)670_storage)"
+      },
+      {
+        "astId": 750,
+        "contract": "contracts/CryptoRedPacks.sol:CryptoRedPacks",
+        "label": "redPackList",
+        "offset": 0,
+        "slot": "7",
+        "type": "t_array(t_bytes32)dyn_storage"
+      },
+      {
+        "astId": 752,
+        "contract": "contracts/CryptoRedPacks.sol:CryptoRedPacks",
+        "label": "totalRedPacksCreated",
+        "offset": 0,
+        "slot": "8",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 754,
+        "contract": "contracts/CryptoRedPacks.sol:CryptoRedPacks",
+        "label": "totalAmountDistributed",
+        "offset": 0,
+        "slot": "9",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 756,
+        "contract": "contracts/CryptoRedPacks.sol:CryptoRedPacks",
+        "label": "totalClaims",
+        "offset": 0,
+        "slot": "10",
+        "type": "t_uint256"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_array(t_address)dyn_storage": {
+        "base": "t_address",
+        "encoding": "dynamic_array",
+        "label": "address[]",
+        "numberOfBytes": "32"
+      },
+      "t_array(t_bytes32)dyn_storage": {
+        "base": "t_bytes32",
+        "encoding": "dynamic_array",
+        "label": "bytes32[]",
+        "numberOfBytes": "32"
+      },
+      "t_bool": {
+        "encoding": "inplace",
+        "label": "bool",
+        "numberOfBytes": "1"
+      },
+      "t_bytes32": {
+        "encoding": "inplace",
+        "label": "bytes32",
+        "numberOfBytes": "32"
+      },
+      "t_enum(RedPackType)674": {
+        "encoding": "inplace",
+        "label": "enum CryptoRedPacks.RedPackType",
+        "numberOfBytes": "1"
+      },
+      "t_enum(TaskType)689": {
+        "encoding": "inplace",
+        "label": "enum CryptoRedPacks.TaskType",
+        "numberOfBytes": "1"
+      },
+      "t_mapping(t_address,t_bool)": {
+        "encoding": "mapping",
+        "key": "t_address",
+        "label": "mapping(address => bool)",
+        "numberOfBytes": "32",
+        "value": "t_bool"
+      },
+      "t_mapping(t_address,t_uint256)": {
+        "encoding": "mapping",
+        "key": "t_address",
+        "label": "mapping(address => uint256)",
+        "numberOfBytes": "32",
+        "value": "t_uint256"
+      },
+      "t_mapping(t_bytes32,t_struct(RedPack)670_storage)": {
+        "encoding": "mapping",
+        "key": "t_bytes32",
+        "label": "mapping(bytes32 => struct CryptoRedPacks.RedPack)",
+        "numberOfBytes": "32",
+        "value": "t_struct(RedPack)670_storage"
+      },
+      "t_mapping(t_bytes32,t_uint256)": {
+        "encoding": "mapping",
+        "key": "t_bytes32",
+        "label": "mapping(bytes32 => uint256)",
+        "numberOfBytes": "32",
+        "value": "t_uint256"
+      },
+      "t_string_storage": {
+        "encoding": "bytes",
+        "label": "string",
+        "numberOfBytes": "32"
+      },
+      "t_struct(RedPack)670_storage": {
+        "encoding": "inplace",
+        "label": "struct CryptoRedPacks.RedPack",
+        "members": [
+          {
+            "astId": 638,
+            "contract": "contracts/CryptoRedPacks.sol:CryptoRedPacks",
+            "label": "creator",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_address"
+          },
+          {
+            "astId": 641,
+            "contract": "contracts/CryptoRedPacks.sol:CryptoRedPacks",
+            "label": "packType",
+            "offset": 20,
+            "slot": "0",
+            "type": "t_enum(RedPackType)674"
+          },
+          {
+            "astId": 643,
+            "contract": "contracts/CryptoRedPacks.sol:CryptoRedPacks",
+            "label": "tokenAddress",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_address"
+          },
+          {
+            "astId": 645,
+            "contract": "contracts/CryptoRedPacks.sol:CryptoRedPacks",
+            "label": "totalAmount",
+            "offset": 0,
+            "slot": "2",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 647,
+            "contract": "contracts/CryptoRedPacks.sol:CryptoRedPacks",
+            "label": "remainingAmount",
+            "offset": 0,
+            "slot": "3",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 649,
+            "contract": "contracts/CryptoRedPacks.sol:CryptoRedPacks",
+            "label": "totalCount",
+            "offset": 0,
+            "slot": "4",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 651,
+            "contract": "contracts/CryptoRedPacks.sol:CryptoRedPacks",
+            "label": "remainingCount",
+            "offset": 0,
+            "slot": "5",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 653,
+            "contract": "contracts/CryptoRedPacks.sol:CryptoRedPacks",
+            "label": "createTime",
+            "offset": 0,
+            "slot": "6",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 655,
+            "contract": "contracts/CryptoRedPacks.sol:CryptoRedPacks",
+            "label": "expireTime",
+            "offset": 0,
+            "slot": "7",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 658,
+            "contract": "contracts/CryptoRedPacks.sol:CryptoRedPacks",
+            "label": "condition",
+            "offset": 0,
+            "slot": "8",
+            "type": "t_struct(TaskCondition)684_storage"
+          },
+          {
+            "astId": 662,
+            "contract": "contracts/CryptoRedPacks.sol:CryptoRedPacks",
+            "label": "claimed",
+            "offset": 0,
+            "slot": "12",
+            "type": "t_mapping(t_address,t_bool)"
+          },
+          {
+            "astId": 666,
+            "contract": "contracts/CryptoRedPacks.sol:CryptoRedPacks",
+            "label": "amounts",
+            "offset": 0,
+            "slot": "13",
+            "type": "t_mapping(t_address,t_uint256)"
+          },
+          {
+            "astId": 669,
+            "contract": "contracts/CryptoRedPacks.sol:CryptoRedPacks",
+            "label": "recipients",
+            "offset": 0,
+            "slot": "14",
+            "type": "t_array(t_address)dyn_storage"
+          }
+        ],
+        "numberOfBytes": "480"
+      },
+      "t_struct(TaskCondition)684_storage": {
+        "encoding": "inplace",
+        "label": "struct CryptoRedPacks.TaskCondition",
+        "members": [
+          {
+            "astId": 677,
+            "contract": "contracts/CryptoRedPacks.sol:CryptoRedPacks",
+            "label": "taskType",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_enum(TaskType)689"
+          },
+          {
+            "astId": 679,
+            "contract": "contracts/CryptoRedPacks.sol:CryptoRedPacks",
+            "label": "content",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_string_storage"
+          },
+          {
+            "astId": 681,
+            "contract": "contracts/CryptoRedPacks.sol:CryptoRedPacks",
+            "label": "answerHash",
+            "offset": 0,
+            "slot": "2",
+            "type": "t_string_storage"
+          },
+          {
+            "astId": 683,
+            "contract": "contracts/CryptoRedPacks.sol:CryptoRedPacks",
+            "label": "nftAddress",
+            "offset": 0,
+            "slot": "3",
+            "type": "t_address"
+          }
+        ],
+        "numberOfBytes": "128"
+      },
+      "t_uint256": {
+        "encoding": "inplace",
+        "label": "uint256",
+        "numberOfBytes": "32"
+      }
+    }
+  }
+}

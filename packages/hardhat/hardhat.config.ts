@@ -45,6 +45,11 @@ const config: HardhatUserConfig = {
     },
   },
   networks: {
+    localgeth: {
+      url: process.env.URL, // 匹配你的--http.port
+      chainId: 1337, // Geth开发模式默认chainId
+      accounts: [process.env.PRIVATE_KEY || ""],
+    },
     // View the networks that are pre-configured.
     // If the network you are looking for is not here you can add new network settings
     hardhat: {

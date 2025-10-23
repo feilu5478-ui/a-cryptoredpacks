@@ -4,6 +4,822 @@
  */
 import { GenericContractsDeclaration } from "~~/utils/scaffold-eth/contract";
 
-const deployedContracts = {} as const;
+const deployedContracts = {
+  1337: {
+    CryptoRedPacks: {
+      address: "0xE2F5afAbBF657ED4CC66B0C359d4158E3dC91959",
+      abi: [
+        {
+          inputs: [
+            {
+              internalType: "uint256",
+              name: "_platformFee",
+              type: "uint256",
+            },
+            {
+              internalType: "uint256",
+              name: "_minExpireTime",
+              type: "uint256",
+            },
+          ],
+          stateMutability: "nonpayable",
+          type: "constructor",
+        },
+        {
+          inputs: [],
+          name: "ECDSAInvalidSignature",
+          type: "error",
+        },
+        {
+          inputs: [
+            {
+              internalType: "uint256",
+              name: "length",
+              type: "uint256",
+            },
+          ],
+          name: "ECDSAInvalidSignatureLength",
+          type: "error",
+        },
+        {
+          inputs: [
+            {
+              internalType: "bytes32",
+              name: "s",
+              type: "bytes32",
+            },
+          ],
+          name: "ECDSAInvalidSignatureS",
+          type: "error",
+        },
+        {
+          anonymous: false,
+          inputs: [
+            {
+              indexed: false,
+              internalType: "bytes32",
+              name: "packId",
+              type: "bytes32",
+            },
+            {
+              indexed: false,
+              internalType: "address",
+              name: "recipient",
+              type: "address",
+            },
+            {
+              indexed: false,
+              internalType: "uint256",
+              name: "amount",
+              type: "uint256",
+            },
+          ],
+          name: "RedPackClaimed",
+          type: "event",
+        },
+        {
+          anonymous: false,
+          inputs: [
+            {
+              indexed: false,
+              internalType: "bytes32",
+              name: "packId",
+              type: "bytes32",
+            },
+            {
+              indexed: false,
+              internalType: "address",
+              name: "creator",
+              type: "address",
+            },
+            {
+              indexed: false,
+              internalType: "enum CryptoRedPacks.RedPackType",
+              name: "packType",
+              type: "uint8",
+            },
+            {
+              indexed: false,
+              internalType: "uint256",
+              name: "totalAmount",
+              type: "uint256",
+            },
+            {
+              indexed: false,
+              internalType: "uint256",
+              name: "totalCount",
+              type: "uint256",
+            },
+          ],
+          name: "RedPackCreated",
+          type: "event",
+        },
+        {
+          anonymous: false,
+          inputs: [
+            {
+              indexed: false,
+              internalType: "bytes32",
+              name: "packId",
+              type: "bytes32",
+            },
+            {
+              indexed: false,
+              internalType: "uint256",
+              name: "refundAmount",
+              type: "uint256",
+            },
+          ],
+          name: "RedPackExpired",
+          type: "event",
+        },
+        {
+          inputs: [
+            {
+              internalType: "bytes32",
+              name: "_packId",
+              type: "bytes32",
+            },
+            {
+              internalType: "address",
+              name: "_user",
+              type: "address",
+            },
+          ],
+          name: "checkTaskCondition",
+          outputs: [
+            {
+              internalType: "bool",
+              name: "",
+              type: "bool",
+            },
+            {
+              internalType: "string",
+              name: "",
+              type: "string",
+            },
+          ],
+          stateMutability: "view",
+          type: "function",
+        },
+        {
+          inputs: [
+            {
+              internalType: "bytes32",
+              name: "_packId",
+              type: "bytes32",
+            },
+            {
+              internalType: "string",
+              name: "_answer",
+              type: "string",
+            },
+            {
+              internalType: "bytes",
+              name: "_socialProof",
+              type: "bytes",
+            },
+          ],
+          name: "claimRedPack",
+          outputs: [],
+          stateMutability: "nonpayable",
+          type: "function",
+        },
+        {
+          inputs: [
+            {
+              internalType: "enum CryptoRedPacks.RedPackType",
+              name: "_packType",
+              type: "uint8",
+            },
+            {
+              internalType: "address",
+              name: "_tokenAddress",
+              type: "address",
+            },
+            {
+              internalType: "uint256",
+              name: "_totalAmount",
+              type: "uint256",
+            },
+            {
+              internalType: "uint256",
+              name: "_totalCount",
+              type: "uint256",
+            },
+            {
+              internalType: "uint256",
+              name: "_expireTime",
+              type: "uint256",
+            },
+            {
+              components: [
+                {
+                  internalType: "enum CryptoRedPacks.TaskType",
+                  name: "taskType",
+                  type: "uint8",
+                },
+                {
+                  internalType: "string",
+                  name: "content",
+                  type: "string",
+                },
+                {
+                  internalType: "string",
+                  name: "answerHash",
+                  type: "string",
+                },
+                {
+                  internalType: "address",
+                  name: "nftAddress",
+                  type: "address",
+                },
+              ],
+              internalType: "struct CryptoRedPacks.TaskCondition",
+              name: "_condition",
+              type: "tuple",
+            },
+          ],
+          name: "createRedPack",
+          outputs: [
+            {
+              internalType: "bytes32",
+              name: "",
+              type: "bytes32",
+            },
+          ],
+          stateMutability: "payable",
+          type: "function",
+        },
+        {
+          inputs: [
+            {
+              internalType: "address",
+              name: "_user",
+              type: "address",
+            },
+          ],
+          name: "getAvailableRedPacks",
+          outputs: [
+            {
+              internalType: "bytes32[]",
+              name: "",
+              type: "bytes32[]",
+            },
+          ],
+          stateMutability: "view",
+          type: "function",
+        },
+        {
+          inputs: [
+            {
+              internalType: "bytes32",
+              name: "_packId",
+              type: "bytes32",
+            },
+          ],
+          name: "getLuckiestRecipient",
+          outputs: [
+            {
+              internalType: "address",
+              name: "",
+              type: "address",
+            },
+            {
+              internalType: "uint256",
+              name: "",
+              type: "uint256",
+            },
+          ],
+          stateMutability: "view",
+          type: "function",
+        },
+        {
+          inputs: [],
+          name: "getPlatformStats",
+          outputs: [
+            {
+              components: [
+                {
+                  internalType: "uint256",
+                  name: "totalRedPacks",
+                  type: "uint256",
+                },
+                {
+                  internalType: "uint256",
+                  name: "activeRedPacks",
+                  type: "uint256",
+                },
+                {
+                  internalType: "uint256",
+                  name: "totalAmountDistributed",
+                  type: "uint256",
+                },
+                {
+                  internalType: "uint256",
+                  name: "totalClaims",
+                  type: "uint256",
+                },
+              ],
+              internalType: "struct CryptoRedPacks.RedPackStats",
+              name: "",
+              type: "tuple",
+            },
+          ],
+          stateMutability: "view",
+          type: "function",
+        },
+        {
+          inputs: [
+            {
+              internalType: "bytes32",
+              name: "_packId",
+              type: "bytes32",
+            },
+          ],
+          name: "getRecipients",
+          outputs: [
+            {
+              internalType: "address[]",
+              name: "",
+              type: "address[]",
+            },
+            {
+              internalType: "uint256[]",
+              name: "",
+              type: "uint256[]",
+            },
+          ],
+          stateMutability: "view",
+          type: "function",
+        },
+        {
+          inputs: [
+            {
+              internalType: "bytes32",
+              name: "_packId",
+              type: "bytes32",
+            },
+          ],
+          name: "getRedPackBasicInfo",
+          outputs: [
+            {
+              components: [
+                {
+                  internalType: "bytes32",
+                  name: "packId",
+                  type: "bytes32",
+                },
+                {
+                  internalType: "address",
+                  name: "creator",
+                  type: "address",
+                },
+                {
+                  internalType: "enum CryptoRedPacks.RedPackType",
+                  name: "packType",
+                  type: "uint8",
+                },
+                {
+                  internalType: "address",
+                  name: "tokenAddress",
+                  type: "address",
+                },
+                {
+                  internalType: "uint256",
+                  name: "totalAmount",
+                  type: "uint256",
+                },
+                {
+                  internalType: "uint256",
+                  name: "remainingAmount",
+                  type: "uint256",
+                },
+                {
+                  internalType: "uint256",
+                  name: "totalCount",
+                  type: "uint256",
+                },
+                {
+                  internalType: "uint256",
+                  name: "remainingCount",
+                  type: "uint256",
+                },
+                {
+                  internalType: "uint256",
+                  name: "createTime",
+                  type: "uint256",
+                },
+                {
+                  internalType: "uint256",
+                  name: "expireTime",
+                  type: "uint256",
+                },
+                {
+                  components: [
+                    {
+                      internalType: "enum CryptoRedPacks.TaskType",
+                      name: "taskType",
+                      type: "uint8",
+                    },
+                    {
+                      internalType: "string",
+                      name: "content",
+                      type: "string",
+                    },
+                    {
+                      internalType: "string",
+                      name: "answerHash",
+                      type: "string",
+                    },
+                    {
+                      internalType: "address",
+                      name: "nftAddress",
+                      type: "address",
+                    },
+                  ],
+                  internalType: "struct CryptoRedPacks.TaskCondition",
+                  name: "condition",
+                  type: "tuple",
+                },
+                {
+                  internalType: "bool",
+                  name: "isExpired",
+                  type: "bool",
+                },
+                {
+                  internalType: "bool",
+                  name: "isCompleted",
+                  type: "bool",
+                },
+              ],
+              internalType: "struct CryptoRedPacks.RedPackBasicInfo",
+              name: "",
+              type: "tuple",
+            },
+          ],
+          stateMutability: "view",
+          type: "function",
+        },
+        {
+          inputs: [
+            {
+              internalType: "bytes32",
+              name: "_packId",
+              type: "bytes32",
+            },
+          ],
+          name: "getRedPackClaimDetails",
+          outputs: [
+            {
+              internalType: "address[]",
+              name: "",
+              type: "address[]",
+            },
+            {
+              internalType: "uint256[]",
+              name: "",
+              type: "uint256[]",
+            },
+            {
+              internalType: "uint256[]",
+              name: "",
+              type: "uint256[]",
+            },
+          ],
+          stateMutability: "view",
+          type: "function",
+        },
+        {
+          inputs: [
+            {
+              internalType: "bytes32",
+              name: "_packId",
+              type: "bytes32",
+            },
+            {
+              internalType: "address",
+              name: "_user",
+              type: "address",
+            },
+          ],
+          name: "getUserClaimInfo",
+          outputs: [
+            {
+              components: [
+                {
+                  internalType: "bool",
+                  name: "hasClaimed",
+                  type: "bool",
+                },
+                {
+                  internalType: "uint256",
+                  name: "claimedAmount",
+                  type: "uint256",
+                },
+                {
+                  internalType: "bool",
+                  name: "canClaim",
+                  type: "bool",
+                },
+                {
+                  internalType: "string",
+                  name: "claimStatus",
+                  type: "string",
+                },
+              ],
+              internalType: "struct CryptoRedPacks.UserClaimInfo",
+              name: "",
+              type: "tuple",
+            },
+          ],
+          stateMutability: "view",
+          type: "function",
+        },
+        {
+          inputs: [
+            {
+              internalType: "address",
+              name: "_user",
+              type: "address",
+            },
+          ],
+          name: "getUserClaimedRedPacks",
+          outputs: [
+            {
+              internalType: "bytes32[]",
+              name: "",
+              type: "bytes32[]",
+            },
+          ],
+          stateMutability: "view",
+          type: "function",
+        },
+        {
+          inputs: [
+            {
+              internalType: "address",
+              name: "_user",
+              type: "address",
+            },
+          ],
+          name: "getUserCreatedRedPacks",
+          outputs: [
+            {
+              internalType: "bytes32[]",
+              name: "",
+              type: "bytes32[]",
+            },
+          ],
+          stateMutability: "view",
+          type: "function",
+        },
+        {
+          inputs: [],
+          name: "minExpireTime",
+          outputs: [
+            {
+              internalType: "uint256",
+              name: "",
+              type: "uint256",
+            },
+          ],
+          stateMutability: "view",
+          type: "function",
+        },
+        {
+          inputs: [],
+          name: "owner",
+          outputs: [
+            {
+              internalType: "address",
+              name: "",
+              type: "address",
+            },
+          ],
+          stateMutability: "view",
+          type: "function",
+        },
+        {
+          inputs: [],
+          name: "platformFee",
+          outputs: [
+            {
+              internalType: "uint256",
+              name: "",
+              type: "uint256",
+            },
+          ],
+          stateMutability: "view",
+          type: "function",
+        },
+        {
+          inputs: [
+            {
+              internalType: "uint256",
+              name: "",
+              type: "uint256",
+            },
+          ],
+          name: "redPackList",
+          outputs: [
+            {
+              internalType: "bytes32",
+              name: "",
+              type: "bytes32",
+            },
+          ],
+          stateMutability: "view",
+          type: "function",
+        },
+        {
+          inputs: [
+            {
+              internalType: "bytes32",
+              name: "",
+              type: "bytes32",
+            },
+          ],
+          name: "redPackSeeds",
+          outputs: [
+            {
+              internalType: "uint256",
+              name: "",
+              type: "uint256",
+            },
+          ],
+          stateMutability: "view",
+          type: "function",
+        },
+        {
+          inputs: [
+            {
+              internalType: "bytes32",
+              name: "",
+              type: "bytes32",
+            },
+          ],
+          name: "redPacks",
+          outputs: [
+            {
+              internalType: "address",
+              name: "creator",
+              type: "address",
+            },
+            {
+              internalType: "enum CryptoRedPacks.RedPackType",
+              name: "packType",
+              type: "uint8",
+            },
+            {
+              internalType: "address",
+              name: "tokenAddress",
+              type: "address",
+            },
+            {
+              internalType: "uint256",
+              name: "totalAmount",
+              type: "uint256",
+            },
+            {
+              internalType: "uint256",
+              name: "remainingAmount",
+              type: "uint256",
+            },
+            {
+              internalType: "uint256",
+              name: "totalCount",
+              type: "uint256",
+            },
+            {
+              internalType: "uint256",
+              name: "remainingCount",
+              type: "uint256",
+            },
+            {
+              internalType: "uint256",
+              name: "createTime",
+              type: "uint256",
+            },
+            {
+              internalType: "uint256",
+              name: "expireTime",
+              type: "uint256",
+            },
+            {
+              components: [
+                {
+                  internalType: "enum CryptoRedPacks.TaskType",
+                  name: "taskType",
+                  type: "uint8",
+                },
+                {
+                  internalType: "string",
+                  name: "content",
+                  type: "string",
+                },
+                {
+                  internalType: "string",
+                  name: "answerHash",
+                  type: "string",
+                },
+                {
+                  internalType: "address",
+                  name: "nftAddress",
+                  type: "address",
+                },
+              ],
+              internalType: "struct CryptoRedPacks.TaskCondition",
+              name: "condition",
+              type: "tuple",
+            },
+          ],
+          stateMutability: "view",
+          type: "function",
+        },
+        {
+          inputs: [
+            {
+              internalType: "bytes32",
+              name: "_packId",
+              type: "bytes32",
+            },
+          ],
+          name: "refundExpired",
+          outputs: [],
+          stateMutability: "nonpayable",
+          type: "function",
+        },
+        {
+          inputs: [
+            {
+              internalType: "uint256",
+              name: "_time",
+              type: "uint256",
+            },
+          ],
+          name: "setMinExpireTime",
+          outputs: [],
+          stateMutability: "nonpayable",
+          type: "function",
+        },
+        {
+          inputs: [
+            {
+              internalType: "uint256",
+              name: "_fee",
+              type: "uint256",
+            },
+          ],
+          name: "setPlatformFee",
+          outputs: [],
+          stateMutability: "nonpayable",
+          type: "function",
+        },
+        {
+          inputs: [],
+          name: "totalAmountDistributed",
+          outputs: [
+            {
+              internalType: "uint256",
+              name: "",
+              type: "uint256",
+            },
+          ],
+          stateMutability: "view",
+          type: "function",
+        },
+        {
+          inputs: [],
+          name: "totalClaims",
+          outputs: [
+            {
+              internalType: "uint256",
+              name: "",
+              type: "uint256",
+            },
+          ],
+          stateMutability: "view",
+          type: "function",
+        },
+        {
+          inputs: [],
+          name: "totalRedPacksCreated",
+          outputs: [
+            {
+              internalType: "uint256",
+              name: "",
+              type: "uint256",
+            },
+          ],
+          stateMutability: "view",
+          type: "function",
+        },
+      ],
+      inheritedFunctions: {},
+      deployedOnBlock: 1830,
+    },
+  },
+} as const;
 
 export default deployedContracts satisfies GenericContractsDeclaration;
